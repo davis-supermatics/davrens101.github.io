@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Dilution refrigerator cross-section</title>
+  <desc id="desc">Three representative cables descend through nested radiation shields and thermal anchors at 300 K, 50 K, 4 K, 1 K, 100 mK, and 10 mK, then connect to a device at the mixing chamber. The stage spacing is schematic.</desc>
+  <rect width="1600" height="1000" fill="#0d0d0d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#5f5f5f" stroke-width="4">
+      <path d="M252 150v785q0 22 22 22h564q22 0 22-22V150"/>
+      <path d="M318 279v655h476V279"/>
+      <path d="M382 408v504h348V408"/>
+    </g>
+    <g fill="#202020" stroke="#939393" stroke-width="4">
+      <rect x="230" y="143" width="652" height="14" rx="4"/>
+      <rect x="300" y="272" width="512" height="14" rx="4"/>
+      <rect x="364" y="401" width="384" height="14" rx="4"/>
+      <rect x="411" y="530" width="290" height="14" rx="4"/>
+      <rect x="411" y="659" width="290" height="14" rx="4"/>
+      <rect x="411" y="788" width="290" height="14" rx="4" stroke="#e5e5e5"/>
+    </g>
+    <g stroke="#929292" stroke-width="3">
+      <path d="M882 150h162m-232 129h232M748 408h296M701 537h343M701 666h343m-343 129h343"/>
+      <path d="M611 78h52"/>
+    </g>
+    <!-- Three continuous cables, bent between successive thermal anchors. -->
+    <g stroke="#d6d6d6" stroke-width="4">
+      <path d="M481 78v84l28 40v534l-28 40v54l51 31v6m0-789v91l24 40v658m24-789v84l23 40v534l-23 40v54l-1 31v6"/>
+    </g>
+    <!-- Anchors sit across the three cable paths on every plate. -->
+    <g fill="#0d0d0d" stroke="#e5e5e5" stroke-width="3">
+      <path d="M470 139h22v22h-22zM521 139h22v22h-22zM569 139h22v22h-22z"/>
+      <path d="M498 268h22v22h-22zM545 268h22v22h-22zM592 268h22v22h-22z"/>
+      <path d="M498 397h22v22h-22zM545 397h22v22h-22zM592 397h22v22h-22z"/>
+      <path d="M498 526h22v22h-22zM545 526h22v22h-22zM592 526h22v22h-22z"/>
+      <path d="M498 655h22v22h-22zM545 655h22v22h-22zM592 655h22v22h-22z"/>
+      <path d="M470 784h22v22h-22zM545 784h22v22h-22zM569 784h22v22h-22z"/>
+      <rect x="509" y="867" width="94" height="26" rx="4"/>
+      <path d="M544 874h24v12h-24z"/>
+    </g>
+  </g>
+  <g font-family="ui-monospace, Consolas, monospace">
+    <g fill="#efefef" font-size="49" font-weight="700">
+      <text x="1090" y="144">300 K</text>
+      <text x="1090" y="273">50 K</text>
+      <text x="1090" y="402">4 K</text>
+      <text x="1090" y="531">1 K</text>
+      <text x="1090" y="660">100 mK</text>
+      <text x="1090" y="789">10 mK</text>
+    </g>
+    <g fill="#bdbdbd" font-size="42">
+      <text x="691" y="92">Cables</text>
+      <text x="1090" y="192">Room temperature</text>
+      <text x="1090" y="321">Outer shield</text>
+      <text x="1090" y="450">Inner shield</text>
+      <text x="1090" y="579">Still</text>
+      <text x="1090" y="708">Cold plate</text>
+      <text x="1090" y="837">Mixing chamber</text>
+    </g>
+  </g>
+</svg>

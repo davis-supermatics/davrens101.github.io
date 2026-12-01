@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .flow { animation: merge 5.6s linear infinite; }
+      .lower { animation-delay: -.9s; }
+      @keyframes merge { to { stroke-dashoffset: -48; } }
+    }
+  </style>
+  <path d="M22 36V20h16m244 0h16v16M22 164v16h16m244 0h16v-16" stroke="#777777" stroke-width="1.5"/>
+  <path d="M40 52h240M40 100h240M40 148h240M74 40v120m58-120v120m58-120v120m58-120v120" stroke="#777777" stroke-opacity=".45" stroke-dasharray="1 5"/>
+  <path d="M45 100h232m-7-6 7 6-7 6" stroke="#777777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 100c21 0 25-48 49-48h34c26 0 26 48 52 48" stroke="#777777" stroke-width="2.5"/>
+  <path d="M111 100c23 0 27 48 51 48h26c26 0 29-48 55-48" stroke="#777777" stroke-width="2.5"/>
+  <path class="flow" d="M66 100c21 0 25-48 49-48h34c26 0 26 48 52 48" pathLength="96" stroke="#f2f2f2" stroke-width="1.5" stroke-dasharray="5 43"/>
+  <path class="flow lower" d="M111 100c23 0 27 48 51 48h26c26 0 29-48 55-48" pathLength="96" stroke="#f2f2f2" stroke-width="1.5" stroke-dasharray="5 43"/>
+  <g fill="#0d0d0d" stroke="#a0a0a0" stroke-width="1.5">
+    <circle cx="66" cy="100" r="6"/><circle cx="111" cy="100" r="6"/><circle cx="156" cy="100" r="5"/>
+    <circle cx="117" cy="52" r="5"/><circle cx="147" cy="52" r="5"/>
+    <circle cx="164" cy="148" r="5"/><circle cx="189" cy="148" r="5"/>
+  </g>
+  <path d="M201 91l9 9-9 9-9-9zm42 0 9 9-9 9-9-9z" fill="#f2f2f2" stroke="#0d0d0d" stroke-width="1.5"/>
+</svg>

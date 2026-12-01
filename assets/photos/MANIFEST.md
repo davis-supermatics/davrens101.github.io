@@ -1,0 +1,10 @@
+# Site v4 photo provenance
+
+This manifest lists the new photos only. Public posting identifies the source; it does not grant an open license.
+
+| File | Source | What the photo shows | Caption | Rights basis |
+| --- | --- | --- | --- | --- |
+| `summit-exhibit.jpg` | [Davis Rens's public LinkedIn repost](https://www.linkedin.com/feed/update/urn:li:activity:7528237733060902912/), [original SuperMatics carousel](https://www.linkedin.com/feed/update/urn:li:ugcPost:7528236739287617536/), photo 3 | A SuperMatics exhibit table with a laptop and sign at the Plug and Play event. Cropped to remove edge signage. | SuperMatics exhibit table at the Silicon Valley Summit | SuperMatics published the event photo and Davis publicly reposted it. No open license is claimed. |
+| `berkeley-lc-ms.jpg` | [SuperMatics photo](https://supermatics.io/media/photos/lab-berkeley-lc-ms-r8.webp), published on the [company homepage](https://supermatics.io/) | A liquid chromatography mass spectrometer and related bench equipment at UC Berkeley. | Liquid chromatography mass spectrometer at a UC Berkeley lab | Supplied lab-space photograph published by SuperMatics and identified in its imagery inventory. No open license is claimed. |
+| `berkeley-fourier-mass-spec.jpg` | [SuperMatics photo](https://supermatics.io/media/photos/lab-berkeley-ltq-ft-r8.webp), published on the [company homepage](https://supermatics.io/) | A high-resolution Fourier transform mass spectrometer at UC Berkeley. | Fourier transform mass spectrometer at a UC Berkeley lab | Supplied lab-space photograph published by SuperMatics and identified in its imagery inventory. No open license is claimed. |
+| `reference-crucible.jpg` | [SuperMatics photo](https://supermatics.io/media/selected/ybco-crucible-r8.webp), published on the [platform page](https://supermatics.io/platform) | A pellet of known YBCO reference material in an alumina crucible. | Known YBCO reference material in an alumina crucible | Davis supplied the original photograph. SuperMatics records the published version in its reviewed media inventory. No open license is claimed. |

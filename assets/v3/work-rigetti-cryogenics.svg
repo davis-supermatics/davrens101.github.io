@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .load { animation: transfer 6s linear infinite; }
+      @keyframes transfer { to { stroke-dashoffset: -48; } }
+    }
+  </style>
+  <path d="M22 36V20h16m244 0h16v16M22 164v16h16m244 0h16v-16" stroke="#777777" stroke-width="1.5"/>
+  <path d="M48 52h225M48 84h225M48 116h225M48 148h225" stroke="#777777" stroke-opacity=".45" stroke-dasharray="1 5"/>
+  <path d="M51 58h24l33 16h24l36 16h24l37 16h24l18 12M51 82h24l33 16h24l36 16h24l37 16h24l18 12M51 106h24l33 16h24l36 16h24l37 16h24l18 12" stroke="#777777" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="load" d="M51 58h24l33 16h24l36 16h24l37 16h24l18 12M51 82h24l33 16h24l36 16h24l37 16h24l18 12M51 106h24l33 16h24l36 16h24l37 16h24l18 12" stroke="#f2f2f2" stroke-width="1.5" stroke-dasharray="4 12" stroke-linejoin="round"/>
+  <path d="M56 44h14v76H56zm57 16h14v76h-14zm60 16h14v76h-14zm61 16h14v76h-14z" fill="#0d0d0d" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M63 54v8m0 16v8m0 16v8m57-40v8m0 16v8m0 16v8m60-40v8m0 16v8m0 16v8m61-40v8m0 16v8m0 16v8" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M81 54l8 4-8 4m60 8 8 4-8 4m60 8 8 4-8 4" stroke="#777777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

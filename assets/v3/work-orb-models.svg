@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .stable { animation: settle 6.5s ease-in-out infinite; }
+      @keyframes settle {
+        0%, 12% { opacity: 0; stroke-dashoffset: 14; }
+        47% { opacity: 0.9; }
+        80%, 100% { opacity: 0; stroke-dashoffset: -100; }
+      }
+    }
+  </style>
+  <path d="M22 36V20h16m244 0h16v16M22 164v16h16m244 0h16v-16" stroke="#777777" stroke-width="1.5"/>
+  <path d="M40 105h239M40 132h239M40 159h239m-211-54v54m48-54v54M164 40v119m48-119v119m48-119v119" stroke="#777777" stroke-opacity=".45" stroke-dasharray="1 5"/>
+  <path d="M46 146l11 2 11-4 11 5 12-9 12 12 12-18 12 19 13-35 13 10" stroke="#777777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 128h121" stroke="#777777" stroke-width="3" stroke-linecap="round"/>
+  <path class="stable" d="M153 128h121" pathLength="100" stroke="#f2f2f2" stroke-width="1.5" stroke-dasharray="14 100" stroke-linecap="round" opacity="0"/>
+  <path d="M59 44h94v57l-8-11H59z" fill="#0d0d0d" stroke="#777777" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M71 54h7m-7 15h7m-3.5-3.5v7M71 81h7m-3.5-3.5v7m12-15.5h48M87 81h30" stroke="#f2f2f2" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M87 54h41" stroke="#777777" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M153 102v20" stroke="#777777" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <circle cx="153" cy="128" r="4.5" fill="#f2f2f2" stroke="#0d0d0d" stroke-width="1.5"/>
+</svg>
