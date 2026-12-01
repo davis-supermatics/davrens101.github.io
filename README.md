@@ -14,7 +14,9 @@ The builder uses only Python's standard library. It recreates its own `_site/` d
 
 The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, and portfolio metadata. Edit case narratives and their inline SVGs in `templates/work/`. The black-and-white social card is `assets/portfolio-card.png` (1200 × 630).
 
-`assets/site.css` styles the archive and sets shared defaults; `assets/career.css` and `assets/work.css` style the portfolio. `assets/career.js` adds the canvas field, active timeline, and motion without hiding unscripted or unrevealed content. Reduced-motion and touch settings disable effects that depend on motion or a fine pointer.
+The home page opens with a short career summary and a physics playground, followed by text lists for work, experience, and research. The playground and curiosity cabinet use local `assets/v6/` and `assets/v5/` modules with SVG fallbacks. Open the terminal with the backtick key or its corner button.
+
+`assets/site.css` styles the archive and sets shared defaults; `assets/career.css` and `assets/work.css` style the portfolio. `assets/career.js` highlights the current home section and adds optional scroll and pointer effects without hiding content. Reduced-motion and touch settings disable effects that depend on motion or a fine pointer.
 
 ## Sources and figures
 

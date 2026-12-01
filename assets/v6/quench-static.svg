@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 276" role="img" aria-labelledby="title desc">
+  <title id="title">Current bench</title>
+  <desc id="desc">At the same steady current below the illustrated limit, copper produces resistive heat but the superconducting tape does not.</desc>
+  <!-- Lossless DC and critical current: https://www.energy.gov/science/doe-explainssuperconductivity -->
+  <!-- Joule heating: https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/power-revisited -->
+  <defs>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#e2aa7b"/><stop offset=".45" stop-color="#C8742F"/><stop offset="1" stop-color="#704728"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#bcEafb"/><stop offset=".45" stop-color="#6CCFF6"/><stop offset="1" stop-color="#366678"/>
+    </linearGradient>
+    <g id="contacts">
+      <path d="M8 17H22l5 5v20l-5 5H8l-5-5V22zM178 17h14l5 5v20l-5 5h-14l-5-5V22z" fill="#202020" stroke="#929292"/>
+      <path d="M12 32h6m-3-3v6m167-3h6m-3-3v6" fill="none" stroke="#ccc"/>
+    </g>
+    <path id="grid" d="M0 32h200M15 3h170M15 61h170M100 0v64" fill="none" stroke="#666" stroke-dasharray="2 5"/>
+  </defs>
+  <rect width="500" height="276" fill="#131313"/>
+  <g fill="#f2f2f2" font-family="system-ui, sans-serif">
+    <text x="13" y="31" font-family="monospace" font-size="18" font-weight="700" letter-spacing="1">⊕ CURRENT BENCH</text>
+    <rect x="13" y="48" width="231" height="173" rx="6" fill="#191919" stroke="#575757"/>
+    <rect x="256" y="48" width="231" height="173" rx="6" fill="#191919" stroke="#575757"/>
+    <text x="27" y="80" font-size="21" font-weight="700">Copper wire</text>
+    <text x="270" y="80" font-size="18" font-weight="700">Superconducting tape</text>
+    <g transform="translate(28 103)">
+      <use href="#grid"/>
+      <path d="M16 32h168" stroke="#C8742F" stroke-opacity=".16" stroke-width="32"/>
+      <path d="M19 23h162v18H19z" fill="url(#copper)"/>
+      <path d="M24 32h155" stroke="#f2f2f2" stroke-opacity=".8" stroke-dasharray="5 10" stroke-linecap="round"/>
+      <use href="#contacts"/>
+    </g>
+    <g transform="translate(271 103)">
+      <use href="#grid"/>
+      <path d="M15 23h165l6 5v13H21l-6-5z" fill="url(#ice)"/>
+      <path d="M24 32h155" stroke="#f2f2f2" stroke-opacity=".8" stroke-dasharray="5 10" stroke-linecap="round"/>
+      <use href="#contacts"/>
+    </g>
+    <text x="27" y="197" font-family="monospace" font-size="17" fill="#C8742F">● Resistive</text>
+    <text x="270" y="197" font-family="monospace" font-size="17" fill="#6CCFF6">● Below limit</text>
+    <text x="13" y="251" font-size="17" fill="#bcbcbc">Same current, different response. Illustration, not to scale.</text>
+  </g>
+</svg>
