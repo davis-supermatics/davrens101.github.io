@@ -4,6 +4,7 @@ from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 from xml.sax.saxutils import escape as xml
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
 ORIGIN = 'https://davrens101.github.io'
 CC = 'https://creativecommons.org/licenses/by/4.0/'
+SUPERSCRIPT_DIGITS = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+EXPONENT = re.compile(r'\^(?:\(([^()]*(?:\([^()]*\)[^()]*)*)\)|(\|[^|]+\||[A-Za-z]+|[0-9]+))')
 PROFILES = [('GitHub', 'https://github.com/davrens101'), ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
             ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'), ('LinkedIn', 'https://www.linkedin.com/in/davisrens/')]
 THEMES = {
@@ -30,6 +33,16 @@ THEMES = {
 
 def e(value):
     return escape(str(value), quote=True)
+
+
+def display_title(title):
+    """Use Unicode powers so the title also reads correctly in the browser tab."""
+    return re.sub(r'\^([0-9]+)', lambda match: match[1].translate(SUPERSCRIPT_DIGITS), title)
+
+
+def result_text(value):
+    """Typeset bare powers and parenthesized powers with one level of grouping."""
+    return EXPONENT.sub(lambda match: f'<sup>{match[1] or match[2]}</sup>', e(value))
 
 
 def a(text, href):
@@ -76,7 +89,7 @@ def pdf(paper):
 
 def table(headers, rows):
     header = ''.join(f'<th scope="col">{e(h)}</th>' for h in headers)
-    body = ''.join(f'<tr><th scope="row">{first}</th><td class="value">{e(value)}</td><td>{e(scope)}</td></tr>'
+    body = ''.join(f'<tr><th scope="row">{first}</th><td class="value">{result_text(value)}</td><td>{result_text(scope)}</td></tr>'
                    for first, value, scope in rows)
     return f'<div class="table-shell"><table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div>'
 
@@ -132,7 +145,7 @@ def paper_page(paper, figure):
     status = 'Technical report' if paper['type'] == 'report' else 'Preprint'
     caption = figure['caption']
     checked = '<dl class="evidence"><div><dt>Replay</dt><dd>' + e(paper['replay']) + '</dd></div><div><dt>Review</dt><dd>' + e(paper['review']) + '</dd></div></dl>'
-    rows = [(e(name), value, scope) for name, value, scope in paper['results']]
+    rows = [(result_text(name), value, scope) for name, value, scope in paper['results']]
     attribution = 'Davis Rens, SuperMatics Inc.' if 'id' in paper else 'Davis Rens'
     archive = 'Zenodo PDF' if 'id' in paper else 'arXiv PDF'
     original_pdf = paper['original_pdf']
@@ -140,7 +153,7 @@ def paper_page(paper, figure):
         original_pdf = original_pdf.replace('https://zenodo.org/api/records/', 'https://zenodo.org/records/', 1).removesuffix('/content')
     origin = f'Original publication: {attribution}. {a("CC BY 4.0", CC)}. This is an unchanged copy of the {a(archive, original_pdf)}. The {a("PDF checksum manifest", "/assets/papers/sha256.txt")} records its SHA-256.'
     body = f'''<header class="article-head"><p class="kicker">{a(THEMES[paper['theme']][0], '/research/#' + paper['theme'])}</p>
-<h1>{e(title)}</h1><p class="pub-meta">Davis Rens · {status} · <time datetime="{date_iso}">{date_iso}</time></p>
+<h1>{e(display_title(title))}</h1><p class="pub-meta">Davis Rens · {status} · <time datetime="{date_iso}">{date_iso}</time></p>
 <p class="links">{' '.join(source_links)}</p></header>
 <div class="article-body"><section><h2>In plain language</h2><p>{e(paper['summary'])}</p>
 <p class="scope"><span class="scope-label">Scope:</span> {e(paper['scope'])}</p></section>
@@ -149,12 +162,12 @@ def paper_page(paper, figure):
 <p class="note">For the definitions and proof, {a('read the complete paper', pdf(paper))}.</p></section>
 <section><h2>How it was checked</h2>{checked}</section>
 <section><h2>Source and license</h2><p>{origin}</p></section></div>'''
-    return page(f'research/{paper["slug"]}/', f'{title} | Davis Rens', paper['summary'], body, citations, True)
+    return page(f'research/{paper["slug"]}/', f'{display_title(title)} | Davis Rens', paper['summary'], body, citations, True)
 
 
 def cards(papers, figures):
     return '<div class="grid">' + ''.join(f'''<article class="card"><div class="art">{image(p, figures[p['slug']], True)}</div>
-<div class="card-text"><h3>{a(p['title'], link(p))}</h3><p>{e(p['summary'])}</p>
+<div class="card-text"><h3>{a(display_title(p['title']), link(p))}</h3><p>{e(p['summary'])}</p>
 <p class="small"><time datetime="{p['date']}">{p['date']}</time> · {a('PDF', pdf(p))}</p></div></article>''' for p in papers) + '</div>'
 
 
