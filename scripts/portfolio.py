@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 HOME_TITLE = 'Davis Rens | AI/ML Engineer & Physicist'
-HOME_DESCRIPTION = ('Physical AI, machine learning, and quantum hardware. '
-                    'Selected work by Davis Rens, formerly of Rigetti Computing and SuperMatics.')
+HOME_DESCRIPTION = ('Davis Rens builds physical AI: software that designs real hardware. '
+                    'Play with physics, explore selected work, and browse the research archive.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Five case studies in physical AI, mathematical physics, open source, '
                     'quantum hardware, and materials ML.')

@@ -10,15 +10,24 @@
   <link rel="stylesheet" href="/assets/career.css">
   <script src="/assets/career.js" defer></script>
   <link rel="stylesheet" href="/assets/v5/atoms-to-wire.css">
-  <link rel="stylesheet" href="/assets/v5/verify-flow.css">
   <link rel="stylesheet" href="/assets/v5/cooldown.css">
   <link rel="stylesheet" href="/assets/v5/pairing-toy.css">
   <link rel="stylesheet" href="/assets/v5/oss-constellation.css">
+  <link rel="stylesheet" href="/assets/v6/quench.css">
+  <link rel="stylesheet" href="/assets/v6/levitate.css">
+  <link rel="stylesheet" href="/assets/v6/cold-scale.css">
+  <link rel="stylesheet" href="/assets/v6/tc-quiz.css">
+  <link rel="stylesheet" href="/assets/v6/terminal.css">
   <script src="/assets/v5/atoms-to-wire.js" defer></script>
-  <script src="/assets/v5/verify-flow.js" defer></script>
   <script src="/assets/v5/cooldown.js" defer></script>
   <script src="/assets/v5/pairing-toy.js" defer></script>
   <script src="/assets/v5/oss-constellation.js" defer></script>
+  <script src="/assets/v6/quench.js" defer></script>
+  <script src="/assets/v6/levitate.js" defer></script>
+  <script src="/assets/v6/cold-scale.js" defer></script>
+  <script src="/assets/v6/tc-quiz.js" defer></script>
+  <script src="/assets/v6/facts.js" defer></script>
+  <script src="/assets/v6/terminal.js" defer></script>
 </head>
 <body class="career-page home-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,9 +37,10 @@
       <a class="career-brand" href="/" aria-label="Davis Rens home"><span class="brand-mark" aria-hidden="true">DR</span><span class="brand-name">Davis Rens</span></a>
       <nav aria-label="Main">
         <a href="#start" data-nav="start">Now</a>
+        <a href="#playground" data-nav="playground">Play</a>
         <a href="#work" data-nav="work">Work</a>
         <a href="#research" data-nav="research">Research</a>
-        <a href="#contact" data-nav="contact">Contact <span aria-hidden="true">↗</span></a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -40,13 +50,17 @@
         <div class="hero-copy">
           <p class="eyebrow hero-label">Physicist and AI/ML engineer</p>
           <h1 id="hero-title">Davis Rens</h1>
-          <p class="hero-deck">I build physical AI: software that designs real hardware, from materials to manufacturing.</p>
+          <p class="hero-deck">Physical AI: software that designs real hardware.</p>
           <p class="hero-status">Open to remote AI/ML and research engineering roles.</p>
-          <div class="hero-actions">
-            <a class="career-button" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="#research">Read the research</a>
-            <a class="hero-link" href="#contact">Contact</a>
-          </div>
+          <ul class="hero-proof" role="list" aria-label="Selected credentials">
+            <!-- Davis's role and operating range: /work/rigetti-cryogenics/. Public hardware reference for 10 mK: https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/ -->
+            <li><a href="/work/rigetti-cryogenics/"><strong>10 mK</strong><span>Cryogenics at Rigetti</span></a></li>
+            <!-- The counts are from arxiv.json and catalog.json. The two sole-author records are arXiv:2611.20496 and arXiv:2611.21773. -->
+            <li><a href="#research"><strong>2 sole-author arXiv papers</strong><span>Plus 40 Zenodo research entries</span></a></li>
+            <!-- Counts from the public merged-PR inventory, visualized under #opensource. -->
+            <li><a href="#opensource"><strong>65 merged PRs</strong><span>Across 40 repositories</span></a></li>
+          </ul>
+          <p class="terminal-hint">Open the terminal with <kbd>`</kbd> or <kbd>&gt;_</kbd>.</p>
         </div>
         <div data-v5="atoms-to-wire"><img src="/assets/v5/atoms-to-wire-static.svg" alt="A crystal lattice transitions into a copper wire and a coil"></div>
       </div>
@@ -54,202 +68,188 @@
 
     <section class="career-section now" id="start" aria-labelledby="start-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal><span class="section-number" aria-hidden="true">01</span><h2 id="start-title">Now</h2></header>
+        <header class="section-heading"><span class="section-number" aria-hidden="true">01</span><h2 id="start-title">The 30-second version</h2></header>
         <div class="now-layout">
-          <div class="focus-grid">
-            <a class="image-card focus-card" href="/work/verified-research-agents/" data-reveal>
-              <span class="project-art media"><img src="/assets/v4/platform-loop.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
-              <h3>AI for science <span aria-hidden="true">↗</span></h3>
-              <p>Research agents with independent checks.</p>
-            </a>
-            <a class="image-card focus-card" href="/work/rigetti-cryogenics/" data-reveal>
-              <span class="project-art media"><img src="/assets/v3/focus-quantum.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-              <h3>Quantum hardware <span aria-hidden="true">↗</span></h3>
-              <p>Thermal models down to 10 mK.</p>
-            </a>
-            <a class="image-card focus-card" href="#opensource" data-reveal>
-              <span class="project-art media"><img src="/assets/v3/focus-oss.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-              <h3>Open-source ML <span aria-hidden="true">↘</span></h3>
-              <p>Scientific software, from force fields to simulation.</p>
-            </a>
+          <div class="now-copy">
+            <p>I earned chemistry and physics degrees at UC Berkeley in three years with a 4.0 GPA. At Berkeley Lab, I modeled nanotube devices and built machine learning pipelines. I led 16 engineers on STAR’s rocket propulsion team.</p>
+            <p>At Rigetti Computing, I led cryogenic operations and cabling for denser qubit systems, down to 10 mK. I also co-founded SuperMatics, a physical AI platform for designing superconducting hardware in software.</p>
+            <p>My work includes 2 sole-author arXiv papers, 40 Zenodo research entries and 65 merged pull requests across 40 open-source repositories. I’m looking for remote AI/ML and research engineering roles where software meets physical systems.</p>
           </div>
-          <figure class="hero-portrait media" data-parallax>
+          <figure class="now-portrait">
             <img src="/assets/photos/davis.jpg" alt="Portrait of Davis Rens" width="800" height="800" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
     </section>
 
+    <section class="career-section" id="playground" aria-labelledby="playground-title">
+      <div class="work-wrap">
+        <header class="section-heading"><span class="section-number" aria-hidden="true">02</span><h2 id="playground-title">Play with physics</h2></header>
+        <div class="toy-grid">
+          <article class="toy-card">
+            <h3>Push a wire too far</h3>
+            <p>Turn up the current and see a superconductor quench. Illustration.</p>
+            <!-- Critical current and a real quench: https://technav.ieee.org/topic/critical-current-density/ and https://home.cern/accelerator-report-excellent-2024-lhc-run-ended-abruptly/ -->
+            <div data-v6="quench"><img src="/assets/v6/quench-static.svg" alt="Copper warms as current rises; a superconducting wire becomes resistive above its limit." loading="lazy" decoding="async"></div>
+          </article>
+          <article class="toy-card">
+            <h3>Make a magnet float</h3>
+            <p>Move the magnet, cool the puck and try to pull it away. Illustration.</p>
+            <!-- Flux-pinning demonstration: https://instructional-resources.physics.uiowa.edu/7a7025-quantum-levitation-and-flux-pinning -->
+            <div data-v6="levitate"><img src="/assets/v6/levitate-static.svg" alt="A small magnet hovers above a cooled superconducting puck." loading="lazy" decoding="async"></div>
+          </article>
+          <article class="toy-card toy-wide">
+            <h3>How cold is cold?</h3>
+            <p>Zoom from the core of the Sun to an ultracold atom experiment in orbit.</p>
+            <!-- Temperature landmark sources are recorded alongside the data in assets/v6/cold-scale.js. -->
+            <div data-v6="cold-scale"><img src="/assets/v6/cold-scale-static.svg" alt="A logarithmic temperature scale from the Sun’s core to an ultracold atom experiment in orbit." loading="lazy" decoding="async"></div>
+          </article>
+          <article class="toy-card">
+            <h3>Guess the critical temperature</h3>
+            <p>How cold does each material have to get before it superconducts?</p>
+            <div data-v6="tc-quiz"><img src="/assets/v6/tc-quiz-static.svg" alt="A quiz panel with a material and a logarithmic temperature scale for making a guess." loading="lazy" decoding="async"></div>
+          </article>
+          <article class="toy-card">
+            <h3>Make a pairing spectrum</h3>
+            <p>Change the spectrum and see how the estimated critical temperature responds.</p>
+            <!-- Allen-Dynes temperature estimate: https://doi.org/10.1103/PhysRevB.12.905 -->
+            <div data-v5="pairing-toy"><img src="/assets/v5/pairing-toy-static.svg" alt="An illustrative Allen-Dynes temperature estimate for a spectrum with three phonon peaks." loading="lazy" decoding="async"></div>
+          </article>
+          <article class="toy-card toy-wide" id="cooldown">
+            <h3>Cool down a quantum fridge</h3>
+            <p>Follow the wiring from room temperature down to the chip. Illustration.</p>
+            <div data-v5="cooldown"><img src="/assets/v5/cooldown-static.svg" width="640" height="590" alt="Cooling stages and wiring inside a dilution refrigerator." loading="lazy" decoding="async"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="career-section selected" id="work" aria-labelledby="work-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal>
-          <span class="section-number" aria-hidden="true">02</span><h2 id="work-title">Recent work</h2>
-          <a class="text-link section-link" href="/work/">All case studies <span aria-hidden="true">↗</span></a>
+        <header class="section-heading">
+          <span class="section-number" aria-hidden="true">03</span><h2 id="work-title">Selected work</h2>
+          <a class="section-link" href="/work/">All case studies <span aria-hidden="true">↗</span></a>
         </header>
-        <a class="image-card featured-work" href="/work/verified-research-agents/" aria-labelledby="featured-title" data-reveal>
-          <div class="feature-copy">
-            <p class="eyebrow">Feb to Nov 2026</p>
-            <h3 id="featured-title">SuperMatics <span aria-hidden="true">↗</span></h3>
-            <p>Designing superconducting hardware in software.</p>
-          </div>
-          <div class="feature-photos">
-            <figure class="media">
-              <img src="/assets/photos/berkeley-lc-ms.jpg" alt="" width="810" height="994" loading="lazy" decoding="async">
-              <figcaption>LC-MS at UC Berkeley</figcaption>
-            </figure>
-            <figure class="media">
-              <img src="/assets/photos/berkeley-fourier-mass-spec.jpg" alt="" width="810" height="994" loading="lazy" decoding="async">
-              <figcaption>Fourier transform mass spectrometer</figcaption>
-            </figure>
-            <figure class="media">
-              <img src="/assets/photos/reference-crucible.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async">
-              <figcaption>Crucible with known reference material</figcaption>
-            </figure>
-          </div>
-        </a>
-        <div class="project-grid">
-          <a class="image-card" href="/work/eliashberg-bound/" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/work-eliashberg-bound.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <p class="eyebrow">Nov 2026</p>
-            <h3>Eliashberg bounds <span aria-hidden="true">↗</span></h3>
-          </a>
-          <a class="image-card" href="/work/orb-models/" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/work-orb-models.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <p class="eyebrow">Nov 2026</p>
-            <h3>orb-models stability fix <span aria-hidden="true">↗</span></h3>
-          </a>
-          <a class="image-card" href="/work/rigetti-cryogenics/" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/work-rigetti-cryogenics.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <p class="eyebrow">2024 to 2026</p>
-            <h3>Rigetti cryogenics <span aria-hidden="true">↗</span></h3>
-          </a>
-          <a class="image-card" href="/work/berkeley-lab-ml/" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/work-berkeley-lab-ml.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <p class="eyebrow">2022 to 2024</p>
-            <h3>Berkeley Lab device ML <span aria-hidden="true">↗</span></h3>
-          </a>
-        </div>
+        <ul class="case-list" role="list">
+          <li><a class="case-row" href="/work/verified-research-agents/">
+            <span class="row-meta">Feb to Nov 2026</span><h3>SuperMatics</h3>
+            <p>Designing superconducting hardware in software.</p><span class="row-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="case-row" href="/work/eliashberg-bound/">
+            <time class="row-meta" datetime="2026-11">Nov 2026</time><h3>Eliashberg bounds</h3>
+            <!-- Sharp bound for the isotropic model: https://arxiv.org/abs/2611.20496 -->
+            <p>Sharp critical-temperature bounds under stated assumptions in isotropic Eliashberg theory.</p><span class="row-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="case-row" href="/work/orb-models/">
+            <time class="row-meta" datetime="2026-11">Nov 2026</time><h3>orb-models stability fix</h3>
+            <!-- Merged numerical stability fix: https://github.com/orbital-materials/orb-models/pull/181 -->
+            <p>Keeping training gradients finite for molecular cells without volume.</p><span class="row-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="case-row" href="/work/rigetti-cryogenics/">
+            <span class="row-meta">2024 to 2026</span><h3>Rigetti cryogenics</h3>
+            <p>Cryogenic operations and cabling for denser qubit systems down to 10 mK.</p><span class="row-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="case-row" href="/work/berkeley-lab-ml/">
+            <span class="row-meta">2022 to 2024</span><h3>Berkeley Lab device ML</h3>
+            <p>Nanotube device modeling and machine learning pipelines.</p><span class="row-arrow" aria-hidden="true">↗</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
     <section class="career-section experience" id="experience" aria-labelledby="experience-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal><span class="section-number" aria-hidden="true">03</span><h2 id="experience-title">Experience</h2></header>
-        <article class="experience-lead" data-reveal>
-          <div class="timeline-item">
-            <img class="org-badge" src="/assets/v3/org-supermatics.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
-            <div><h3>SuperMatics</h3><p class="role-meta">Co-founder, CSO · Feb to Nov 2026</p><p>Co-founded SuperMatics, a physical AI platform that designs superconducting hardware in software first, from what a device is made of to how it is manufactured. Exited in November 2026.</p></div>
-          </div>
-          <div data-v5="verify-flow"><img src="/assets/v5/verify-flow-static.svg" alt="Illustrated verification process: AI agents draft code, proofs and designs. Drafts pass through code execution, interval checks, Lean 4 proofs and independent review. A failed draft returns to the agents for revision. A passed draft is published with its check."></div>
-        </article>
-        <figure class="career-map media" data-reveal>
-          <img src="/assets/v4/career-path.svg" alt="Career milestones from Berkeley Lab in 2022 to SuperMatics in 2026" width="1600" height="400" loading="lazy" decoding="async">
-        </figure>
-        <div class="experience-layout">
-          <ol class="timeline">
-            <li class="timeline-item" data-reveal>
-              <img class="org-badge" src="/assets/v3/org-rigetti.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
-              <div><h3>Rigetti Computing</h3><p class="role-meta">Senior Quantum Engineer · May 2024 to May 2026</p><p>Led cryogenic operations and cabling for denser qubit systems, down to 10 mK.</p></div>
-            </li>
-            <li class="timeline-item" data-reveal>
-              <img class="org-badge" src="/assets/v3/org-berkeley-lab.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
-              <div><h3>Berkeley Lab</h3><p class="role-meta">Nanotechnology Researcher · Mar 2022 to Aug 2024</p><p>Modeled nanotube devices and built ML pipelines.</p></div>
-            </li>
-            <li class="timeline-item" data-reveal>
-              <img class="org-badge" src="/assets/v3/org-yang-group.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
-              <div><h3>Yang Group</h3><p class="role-meta">Nanomaterials Researcher · Oct 2023 to May 2024</p><p>Made and characterized semiconductor nanoparticles.</p></div>
-            </li>
-            <li class="timeline-item" data-reveal>
-              <img class="org-badge" src="/assets/v3/org-star.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
-              <div><h3>STAR</h3><p class="role-meta">Propulsion Team Lead · Oct 2021 to May 2024</p><p>Led 16 engineers on a propulsion program.</p></div>
-            </li>
-          </ol>
-          <div class="experience-side" data-reveal>
-            <div class="education-line">
-              <h3>UC Berkeley</h3>
-              <p>B.S. Chemistry, B.A. Physics in three years. 4.0 GPA, Highest Honors, Regents’ and Chancellor’s Scholar.</p>
-            </div>
-          </div>
-        </div>
-        <figure class="experience-cooldown">
-          <div data-v5="cooldown"><img src="/assets/v5/cooldown-static.svg" width="640" height="590" alt="Dilution refrigerator stages from 300 K to 10 mK and the qubit chip."></div>
-          <figcaption>Cryogenic operations and cabling at Rigetti, down to 10 mK.</figcaption>
-        </figure>
+        <header class="section-heading"><span class="section-number" aria-hidden="true">04</span><h2 id="experience-title">Experience</h2></header>
+        <ol class="timeline" role="list">
+          <li>
+            <p class="row-meta">Feb to Nov 2026</p>
+            <div><h3>SuperMatics</h3><p class="role-meta">Co-founder and Chief Scientific Officer</p><p>A physical AI platform for designing superconducting hardware in software. Exited in November 2026.</p></div>
+          </li>
+          <li>
+            <p class="row-meta">May 2024 to May 2026</p>
+            <div><h3>Rigetti Computing</h3><p class="role-meta">Senior Quantum Engineer</p><p>Cryogenic operations and cabling for denser qubit systems.</p></div>
+          </li>
+          <li>
+            <p class="row-meta">Mar 2022 to Aug 2024</p>
+            <div><h3>Berkeley Lab</h3><p class="role-meta">Nanotechnology Researcher</p><p>Modeled nanotube devices and built machine learning pipelines.</p></div>
+          </li>
+          <li>
+            <p class="row-meta">Oct 2023 to May 2024</p>
+            <div><h3>Yang Group</h3><p class="role-meta">Nanomaterials Researcher</p><p>Made and characterized semiconductor nanoparticles.</p></div>
+          </li>
+          <li>
+            <p class="row-meta">Oct 2021 to May 2024</p>
+            <div><h3>STAR</h3><p class="role-meta">Propulsion Team Lead</p><p>Led 16 engineers on a propulsion team.</p></div>
+          </li>
+        </ol>
+        <p class="education-line"><strong>UC Berkeley:</strong> B.S. in Chemistry and B.A. in Physics in three years. 4.0 GPA, Highest Honors, Regents’ and Chancellor’s Scholar.</p>
       </div>
     </section>
 
     <section class="career-section research" id="research" aria-labelledby="research-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal>
-          <span class="section-number" aria-hidden="true">04</span><h2 id="research-title">Research</h2>
-          <a class="text-link section-link" href="/research/">Browse <span data-count aria-hidden="true">42</span><span class="visually-hidden">42</span> preprints <span aria-hidden="true">↗</span></a>
+        <header class="section-heading">
+          <span class="section-number" aria-hidden="true">05</span><h2 id="research-title">Research</h2>
+          <a class="section-link" href="/research/">Browse 42 research entries <span aria-hidden="true">↗</span></a>
         </header>
-        <div class="figure-grid">
-          <figure class="research-figure" data-reveal>
-            <div data-v5="pairing-toy">
-              <img src="/assets/v5/pairing-toy-static.svg" alt="Pairing Lab. A static example with three phonon peaks and an Allen-Dynes estimate. Allen-Dynes estimate, for illustration only. My papers prove bounds on Tc for stated classes of the Eliashberg model.">
-            </div>
-            <figcaption><a class="text-link" href="/research/eliashberg-tc-bounds/">Eliashberg bounds on critical temperature</a></figcaption>
-          </figure>
-          <figure class="research-figure" data-reveal>
-            <a class="figure-link" href="/research/hidden-convexity-eliashberg/" aria-labelledby="gap-caption"><img src="/assets/figures/hidden-convexity-eliashberg.png" alt="Finite-chain plots of the gap and order parameter" width="1046" height="422" loading="lazy" decoding="async"></a>
-            <figcaption id="gap-caption">The gap near the critical temperature</figcaption>
-          </figure>
-        </div>
+        <p class="section-intro">Two sole-author arXiv papers on the mathematics of superconductivity.</p>
+        <ul class="compact-links" role="list">
+          <li>
+            <a href="/research/eliashberg-tc-bounds/"><span><span class="row-meta">arXiv:2611.20496</span><strong>Sharp bounds on the Eliashberg critical temperature</strong></span><span class="row-arrow" aria-hidden="true">↗</span></a>
+          </li>
+          <li>
+            <a href="/research/hidden-convexity-eliashberg/"><span><span class="row-meta">arXiv:2611.21773</span><strong>Hidden convexity of the Eliashberg condensation energy</strong></span><span class="row-arrow" aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="career-section opensource" id="opensource" aria-labelledby="opensource-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal>
-          <span class="section-number" aria-hidden="true">05</span><h2 id="opensource-title">Open source</h2>
-          <a class="text-link section-link" href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests"><span data-count aria-hidden="true">65</span><span class="visually-hidden">65</span> merged PRs in 40 repos <span aria-hidden="true">↗</span></a>
+        <header class="section-heading">
+          <span class="section-number" aria-hidden="true">06</span><h2 id="opensource-title">Open source</h2>
+          <a class="section-link" href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests">65 merged PRs in 40 repos <span aria-hidden="true">↗</span></a>
         </header>
         <div data-v5="oss-constellation">
           <img src="/assets/v5/oss-constellation-static.svg" alt="Contribution atlas of Davis Rens's merged open-source work, grouped into scientific computing and tools, machine learning, and quantum repositories. Stars represent repositories and moons represent individual merged pull requests." width="1100" height="478">
         </div>
-        <noscript>
-        <ul class="repo-list" data-reveal>
-          <li><span class="repo-mark" aria-hidden="true">Xu</span><span>xrayutilities <small>6 PRs</small></span></li>
-          <li><span class="repo-mark" aria-hidden="true">M</span><span>MACE <small>3 PRs</small></span></li>
-          <li><span class="repo-mark" aria-hidden="true">B</span><span>BayBE <small>3 PRs</small></span></li>
-          <li><span class="repo-mark" aria-hidden="true">Oc</span><span>open_clip <small>3 PRs</small></span></li>
-          <li><span class="repo-mark" aria-hidden="true">Q</span><span>qibo <small>3 PRs</small></span></li>
-          <li><span class="repo-mark" aria-hidden="true">orb</span><span>orb-models <small>2 PRs</small></span></li>
-        </ul>
-        </noscript>
+        <noscript><p class="section-intro">Selected repositories: xrayutilities, MACE, BayBE, open_clip, qibo and orb-models.</p></noscript>
+      </div>
+    </section>
+
+    <section class="career-section" id="curiosity" aria-labelledby="curiosity-title">
+      <div class="work-wrap">
+        <header class="section-heading"><span class="section-number" aria-hidden="true">07</span><h2 id="curiosity-title">Curiosity cabinet</h2></header>
+        <!-- Meissner effect: https://www.energy.gov/science/doe-explainssuperconductivity -->
+        <div class="fact-mount" data-v6="fact"><img src="/assets/v6/terminal-static.svg" alt="In a sufficiently weak magnetic field, a material expels the field from its interior when it becomes superconducting. This is the Meissner effect. Source: U.S. Department of Energy." loading="lazy" decoding="async"></div>
+        <p class="terminal-hint">Want to poke around? Open the terminal with <kbd>`</kbd> or the <kbd>&gt;_</kbd> button and type <code>help</code>.</p>
       </div>
     </section>
 
     <section class="career-section recognition" id="recognition" aria-labelledby="recognition-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal><span class="section-number" aria-hidden="true">06</span><h2 id="recognition-title">Recognition</h2></header>
-        <div class="recognition-grid">
-          <a class="image-card recognition-talk" href="https://supermatics.io/company" data-reveal>
-            <span class="recognition-photo media" data-parallax><img src="/assets/photos/talk.jpg" alt="Davis Rens speaking onstage at Plug and Play Tech Center" width="1200" height="900" loading="lazy" decoding="async"></span>
-            <p class="eyebrow">Talk · Nov 2026</p>
-            <h3>Plug and Play Tech Center <span aria-hidden="true">↗</span></h3>
-          </a>
-          <figure class="recognition-exhibit" data-reveal>
-            <span class="recognition-photo media" data-parallax><img src="/assets/photos/summit-exhibit.jpg" alt="Laptop and sign on the SuperMatics exhibit table" width="683" height="600" loading="lazy" decoding="async"></span>
-            <figcaption>SuperMatics exhibit at the Silicon Valley Summit</figcaption>
-          </figure>
-          <a class="recognition-note" href="https://luma.com/ahzfms2g" data-reveal>
-            <p class="eyebrow">Second place</p>
-            <h3>Berkeley Gateway Quantum Pitch Night <span aria-hidden="true">↗</span></h3>
-          </a>
-          <a class="recognition-note" href="https://www.realclearenergy.org/articles/2026/10/21/the_ai_boom_needs_superconducting_wire_not_another_record_1212817.html" data-reveal>
-            <p class="eyebrow">RealClearEnergy op-ed</p>
-            <h3>The AI Boom Needs Superconducting Wire, Not Another Record <span aria-hidden="true">↗</span></h3>
-          </a>
+        <header class="section-heading"><span class="section-number" aria-hidden="true">08</span><h2 id="recognition-title">Recognition</h2></header>
+        <div class="recognition-layout">
+          <img class="recognition-photo" src="/assets/photos/talk.jpg" alt="Davis Rens speaking onstage at Plug and Play Tech Center" width="1200" height="900" loading="lazy" decoding="async">
+          <ul class="compact-links" role="list">
+            <li>
+              <a href="https://supermatics.io/company"><span><span class="row-meta">Talk · Nov 2026</span><strong>Plug and Play Tech Center</strong></span><span class="row-arrow" aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <a href="https://luma.com/ahzfms2g"><span><span class="row-meta">Second place</span><strong>Berkeley Gateway Quantum Pitch Night</strong></span><span class="row-arrow" aria-hidden="true">↗</span></a>
+            </li>
+            <li>
+              <a href="https://www.realclearenergy.org/articles/2026/10/21/the_ai_boom_needs_superconducting_wire_not_another_record_1212817.html"><span><span class="row-meta">RealClearEnergy op-ed · Oct 2026</span><strong>The AI Boom Needs Superconducting Wire, Not Another Record</strong></span><span class="row-arrow" aria-hidden="true">↗</span></a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="career-section inverse contact" id="contact" aria-labelledby="contact-title">
       <div class="work-wrap">
-        <header class="section-heading" data-reveal><span class="section-number" aria-hidden="true">07</span><h2 id="contact-title">Contact</h2></header>
-        <ul class="contact-links">
+        <header class="section-heading"><span class="section-number" aria-hidden="true">09</span><h2 id="contact-title">Contact</h2></header>
+        <ul class="contact-links" role="list">
           <li><a href="https://www.linkedin.com/in/davisrens/">LinkedIn <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/davrens101">GitHub <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://scholar.google.com/citations?user=p93Lbs0AAAAJ">Scholar <span aria-hidden="true">↗</span></a></li>
