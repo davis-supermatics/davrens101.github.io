@@ -1,0 +1,151 @@
+[data-v5="atoms-to-wire"] {
+  --aw-copper: #C8742F;
+  --aw-ice: #6CCFF6;
+  --aw-ink: #ebeff0;
+  --aw-dim: #a4adb0;
+  --aw-rule: #323b40;
+  --aw-bg: #0c1012;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--aw-rule);
+  background-color: var(--aw-bg);
+  background-image:
+    radial-gradient(circle at center, #63747a3d 0.65px, transparent 0.9px),
+    radial-gradient(ellipse at 48% 46%, #192328 0%, transparent 70%);
+  background-size: clamp(12px, 2.7vw, 24px) clamp(12px, 2.7vw, 24px), 100% 100%;
+  color: var(--aw-ink);
+  font: 500 10px / 1.2 ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 600px) {
+  [data-v5="atoms-to-wire"] { aspect-ratio: 4 / 5; }
+}
+
+[data-v5="atoms-to-wire"] > :is(img, canvas, .aw-probe) {
+  position: absolute;
+  inset: 11.5% 4% 21%;
+  display: block;
+  box-sizing: border-box;
+  width: 92%;
+  height: 67.5%;
+  margin: 0;
+}
+
+[data-v5="atoms-to-wire"] > img { object-fit: contain; }
+[data-v5="atoms-to-wire"] > [hidden] { display: none; }
+
+[data-v5="atoms-to-wire"] .aw-probe {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+[data-v5="atoms-to-wire"] .aw-probe:focus-visible {
+  outline: 2px solid var(--ice, var(--aw-ice));
+  outline-offset: 2px;
+}
+
+[data-v5="atoms-to-wire"] :is(.aw-mast, .aw-strip) {
+  position: absolute;
+  inset-inline: 4%;
+  pointer-events: none;
+  font-size: clamp(9px, 1.45cqw, 12px);
+}
+
+[data-v5="atoms-to-wire"] .aw-mast {
+  inset-block-start: 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+
+[data-v5="atoms-to-wire"] .aw-mast b {
+  color: var(--ice, var(--aw-ice));
+  margin-inline-end: .65em;
+  font-weight: inherit;
+}
+
+[data-v5="atoms-to-wire"] :is(.aw-edition, .aw-note) { color: var(--aw-dim); }
+
+[data-v5="atoms-to-wire"] .aw-scale {
+  position: absolute;
+  inset: 11.5% 4% 21%;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--aw-rule), var(--aw-rule)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--aw-rule), var(--aw-rule)) bottom right / 1px 10px no-repeat;
+}
+
+[data-v5="atoms-to-wire"] .aw-strip { inset-block-end: 4.5%; }
+
+[data-v5="atoms-to-wire"] .aw-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-v5="atoms-to-wire"] .aw-phases li {
+  border-block-start: 1px solid var(--aw-rule);
+  padding-block-start: 5px;
+  color: var(--aw-dim);
+  white-space: nowrap;
+}
+
+[data-v5="atoms-to-wire"] .aw-phases b {
+  margin-inline-end: .5em;
+  font-size: .86em;
+  font-weight: 500;
+}
+
+[data-v5="atoms-to-wire"] .aw-phases [aria-current] {
+  border-color: var(--ice, var(--aw-ice));
+  color: var(--aw-ink);
+}
+
+[data-v5="atoms-to-wire"] .aw-phases :is(:nth-child(2), :nth-child(3))[aria-current] {
+  border-color: var(--copper, var(--aw-copper));
+}
+
+[data-v5="atoms-to-wire"] .aw-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: max(5px, 1.1cqw) 0 0;
+  font-size: .88em;
+}
+
+[data-v5="atoms-to-wire"] :is(.aw-touch, .aw-still) { display: none; }
+[data-v5="atoms-to-wire"].aw-reduced :is(.aw-mouse, .aw-touch) { display: none; }
+[data-v5="atoms-to-wire"].aw-reduced .aw-still { display: inline; }
+[data-v5="atoms-to-wire"].aw-reduced .aw-phases li {
+  border-color: var(--ice, var(--aw-ice));
+  color: var(--aw-ink);
+}
+[data-v5="atoms-to-wire"].aw-reduced .aw-phases :is(:nth-child(2), :nth-child(3)) {
+  border-color: var(--copper, var(--aw-copper));
+}
+
+@media (pointer: coarse) {
+  [data-v5="atoms-to-wire"] .aw-mouse { display: none; }
+  [data-v5="atoms-to-wire"] .aw-touch { display: inline; }
+}

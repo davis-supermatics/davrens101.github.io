@@ -79,6 +79,13 @@ CASE_FALLBACK_TEXT = {
                    'The public pull request carries the change and its validation.'),
 }
 
+CASE_MODULES = {
+    'verified-research-agents': 'verify-flow',
+    'eliashberg-bound': 'pairing-toy',
+    'orb-models': 'oss-constellation',
+    'rigetti-cryogenics': 'cooldown',
+}
+
 # Evidence and related reading before the next-case link. Rigetti has no public
 # artifact, so the role on the home timeline is the closest evidence.
 CASE_LINKS = {
@@ -125,8 +132,10 @@ def case_path(slug):
     return f'/work/{slug}/'
 
 
-def work_page(origin, path, title, description, body):
+def work_page(origin, path, title, description, body, *, module=None):
     work_current = ' aria-current="page"' if path == '/work/' else ''
+    module_assets = (f'  <link rel="stylesheet" href="/assets/v5/{module}.css">\n'
+                     f'  <script src="/assets/v5/{module}.js" defer></script>\n') if module else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -138,7 +147,7 @@ def work_page(origin, path, title, description, body):
   <link rel="stylesheet" href="/assets/career.css">
   <link rel="stylesheet" href="/assets/work.css">
   <script src="/assets/career.js" defer></script>
-</head>
+{module_assets}</head>
 <body class="career-page work-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <div id="reading-progress" aria-hidden="true"></div>
@@ -212,7 +221,17 @@ def case_page(origin, number, case, sections):
         else:
             cells.append(f'        <div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>')
     facts_html = '\n'.join(cells)
-    art, alt, caption = _case_diagram(slug)
+    module = CASE_MODULES.get(slug)
+    case_hero = ''
+    if not module:
+        art, alt, caption = _case_diagram(slug)
+        case_hero = f'''
+        <figure class="case-hero">
+          <div class="case-hero-frame">
+            <img src="{art}" alt="{escape(alt)}" width="320" height="200" decoding="async">
+          </div>
+          <figcaption>{escape(caption)}</figcaption>
+        </figure>'''
     evidence = '\n'.join(
         f'        <li><a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a></li>'
         for label, href in CASE_LINKS[slug])
@@ -233,13 +252,7 @@ def case_page(origin, number, case, sections):
           <p class="eyebrow"><a href="/work/">All work</a> / {number:02d} / {escape(field)}</p>
           <h1>{escape(title)}</h1>
           <p class="work-deck">{escape(deck)}</p>
-        </header>
-        <figure class="case-hero">
-          <div class="case-hero-frame">
-            <img src="{art}" alt="{escape(alt)}" width="320" height="200" decoding="async">
-          </div>
-          <figcaption>{escape(caption)}</figcaption>
-        </figure>
+        </header>{case_hero}
       </div>
       <dl class="case-facts">
 {facts_html}
@@ -253,4 +266,4 @@ def case_page(origin, number, case, sections):
       {pager_html}
     </nav>
     <div class="case-contact"><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>'''
-    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body)
+    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body, module=module)
