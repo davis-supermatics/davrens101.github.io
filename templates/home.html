@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/career.css">
   <script src="/assets/career.js" defer></script>
-  <link rel="stylesheet" href="/assets/v5/atoms-to-wire.css">
+  <link rel="stylesheet" href="/assets/v7/hero.css">
   <link rel="stylesheet" href="/assets/v5/verify-flow.css">
   <link rel="stylesheet" href="/assets/v5/cooldown.css">
   <link rel="stylesheet" href="/assets/v5/pairing-toy.css">
   <link rel="stylesheet" href="/assets/v5/oss-constellation.css">
-  <script src="/assets/v5/atoms-to-wire.js" defer></script>
+  <script src="/assets/v7/hero.js" type="module"></script>
   <script src="/assets/v5/verify-flow.js" defer></script>
   <script src="/assets/v5/cooldown.js" defer></script>
   <script src="/assets/v5/pairing-toy.js" defer></script>
@@ -35,20 +35,28 @@
     </div>
   </header>
   <main id="main" class="career-main" tabindex="-1">
-    <section class="career-hero inverse" aria-labelledby="hero-title">
-      <div class="work-wrap hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow hero-label">Physicist and AI/ML engineer</p>
-          <h1 id="hero-title">Davis Rens</h1>
-          <p class="hero-deck">I build physical AI: software that designs real hardware, from materials to manufacturing.</p>
-          <p class="hero-status">Open to remote AI/ML and research engineering roles.</p>
-          <div class="hero-actions">
-            <a class="career-button" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="#research">Read the research</a>
-            <a class="hero-link" href="#contact">Contact</a>
+    <section class="career-hero inverse v7-hero" data-v7="hero" aria-labelledby="hero-title">
+      <div class="v7-stage">
+        <canvas class="v7-field" aria-hidden="true"></canvas>
+        <div class="v7-layout">
+          <div class="v7-top">
+            <p class="eyebrow v7-fact"><span class="visually-hidden">Physicist and AI/ML engineer</span><span data-v7-fact aria-hidden="true">Physicist and AI/ML engineer</span></p>
+            <p class="eyebrow v7-tag" aria-hidden="true">Physical AI</p>
+          </div>
+          <h1 id="hero-title" class="v7-name" aria-label="Davis Rens"><span class="v7-word">DAVIS</span><span class="v7-word">RENS</span></h1>
+          <div class="v7-details">
+            <p class="hero-deck">I build physical AI: software that designs real hardware, from materials to manufacturing.</p>
+            <div class="v7-links">
+              <p class="hero-status">Open to remote AI/ML and research engineering roles.</p>
+              <div class="hero-actions">
+                <a class="career-button" href="#work">See the work <span aria-hidden="true">↓</span></a>
+                <a class="hero-link" href="#research">Read the research</a>
+                <a class="hero-link" href="#contact">Contact</a>
+              </div>
+            </div>
           </div>
         </div>
-        <div data-v5="atoms-to-wire"><img src="/assets/v5/atoms-to-wire-static.svg" alt="A crystal lattice transitions into a copper wire and a coil"></div>
+        <div class="v7-spot" aria-hidden="true"></div>
       </div>
     </section>
 

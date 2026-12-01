@@ -13,6 +13,25 @@
   const parallax = document.querySelectorAll('[data-parallax]');
   const counters = new Map();
   let activeLink, pointerEvent, spotlight, frame = 0;
+  const home = document.body.classList.contains('home-page');
+
+  if (home) {
+    for (const node of document.querySelectorAll('.career-main [data-v5], .career-main .hero-portrait, .contact-links > li')) {
+      if (!node.parentElement.closest('[data-reveal], [data-v7]')) node.setAttribute('data-reveal', '');
+    }
+    for (const node of document.querySelectorAll('.career-main [data-reveal]')) {
+      let index = 0;
+      for (let sibling = node.previousElementSibling; sibling; sibling = sibling.previousElementSibling) {
+        if (sibling.hasAttribute('data-reveal')) index++;
+      }
+      node.style.setProperty('--i', Math.min(index, 8));
+    }
+  }
+
+  function setScreenMotion() {
+    root.classList.toggle('v7-motion', home && motion.matches && 'IntersectionObserver' in window);
+  }
+  setScreenMotion();
 
   function queue() {
     if (!frame) frame = requestAnimationFrame(update);
@@ -89,7 +108,7 @@
         if (target.hasAttribute('data-count')) counters.set(target, { value: Number(target.textContent), start: null });
       }
       if (counters.size) queue();
-    });
+    }, { rootMargin: '0px 0px -10% 0px' });
     for (const node of document.querySelectorAll('[data-reveal], [data-count]')) observer.observe(node);
   }
 
@@ -112,6 +131,7 @@
     pointer.addEventListener('change', clearPointer);
   }
   motion.addEventListener('change', () => {
+    setScreenMotion();
     if (!motion.matches) {
       clearPointer();
       for (const [node, count] of counters) node.textContent = count.value;
