@@ -1,0 +1,19 @@
+{
+  "theme": "effective",
+  "summary": "Does a ceiling on the onset of pairing in scalar Migdal-Eliashberg theory still apply after adding the first omitted interaction diagram? The answer depends on the shape of the Fermi surface. The correction persists for the paper's parallel flat sheets and takes two finite models past the pairing threshold at the scalar ceiling; it becomes small for sufficiently curved surfaces under the stated hypotheses.",
+  "scope": "The model uses bare phonons, fixed chemical potential and no Coulomb term, and retains only the rainbow and first crossed contributions. The certified threshold crossings are for two finite momentum and frequency discretizations. The curved-surface small-correction result assumes a sign-preserving normal branch, controlled propagators and strictly convex energy surfaces with nondegenerate tangencies. The certificates establish neither a continuum crossing nor a material transition temperature.",
+  "results": [
+    ["Scalar comparison ceiling", "k_B T_lin < C∞√(AM), C∞ ≈ 0.18272624777232952", "Eq. (1), p. 3 and record R0; specified positive reflected scalar branches, with relative density-of-states height A and phonon spectral moment M."],
+    ["Nested geometry retains the correction", "3 of 4 sheet combinations survive", "Theorem 4.2, pp. 11–12; the specified noncommensurate flat sheets at fixed coupling and temperature ratio as Ω/W tends to zero."],
+    ["Finite-model threshold crossings", "λ_max ≥ 1.00579751250 and ≥ 1.01993371122", "Theorem 4.8, Eq. (22), p. 15; respectively Ω/W = 1/100 and 1/200 at N_k = 24, N_w = 12, λ = 8, T/T_ceil = 1 and μ₀ = −2/5."],
+    ["Curved geometry suppresses the correction", "Relative crossed contribution tends to zero", "Theorem 5.4, p. 19; strictly convex energy collars in dimension at least two, nondegenerate tangencies and the stated branch bounds."]
+  ],
+  "replay": "The v3 supplement (10.5281/zenodo.24415572) includes checks of algebra and constants and two separately implemented interval checkers for the finite models. The R7 record certifies a unique normal fixed point in each specified small box and a pairing eigenvalue above one throughout the box. It does not enclose a frequency tail or prove the continuum crossing; the scaling-limit crossing is numerical.",
+  "review": "The repository discloses AI-generated proof, code and drafts under Davis Rens's direction and independent reviews by separate AI agents. The public supplement documents technical checks, not review narratives or peer review. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified lower bounds on the top pairing eigenvalue at the scalar ceiling, for two phonon-to-bandwidth ratios on the same finite grid. Both lower bounds are above the threshold of 1.",
+    "source": "records/R7-flat-sheet-certificate/cert_default.log",
+    "values": [["Ω/W = 1/100", "1.00579751250", 1.00579751250], ["Ω/W = 1/200", "1.01993371122", 1.01993371122]]
+  }
+}

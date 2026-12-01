@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "How hot must a Holstein lattice be before on-site electron-pair correlations are guaranteed to decay exponentially with distance? The preprint proves explicit bounds for cubic lattices and improves the dimension dependence of the general bound from quartic to cubic. The same bounds hold however low the phonon frequency is, provided it stays positive.",
+  "scope": "Spinful nearest-neighbor Holstein model on periodic lattices of integer dimension d ≥ 1 and side N ≥ 4, with on-site electron-phonon coupling, induced attraction U = F²/K > 0, hopping t ≥ 0 and any real common chemical potential. The bounds apply to one equal-time on-site pair correlator, with a transfer to specified translation-invariant canonical limits at interior density, including balanced separately fixed spins. They are not finite-volume fixed-sector bounds and neither locate nor establish a superconducting transition.",
+  "results": [
+    ["Cubic lattices, all side lengths", "k_B T_pair ≤ 27900 t²/U", "N ≥ 4; Theorem 1."],
+    ["Cubic lattices, even side lengths", "k_B T_pair ≤ 22800 t²/U", "Even N ≥ 4; Theorem 1."],
+    ["General-dimensional coefficients", "C_all(d) = 5750 d³; C_even(d) = 4600 d³", "Coefficients of t²/U for every integer d ≥ 1; Theorem 2."],
+    ["Decay per unit of lattice distance", "99/100", "At or above the respective thresholds, the distinct-site bound has prefactor 11/100 for the sharpened cubic result and 9/40 for the general-dimensional result; Theorems 1 and 2."]
+  ],
+  "replay": "The public Python replay checks the finite convergence budgets, bond inequalities and support counts by exact rational and outward-interval arithmetic. Its verification mode compares independent enumerators and independently checks each bond interval; its mutation mode checks rejection of 19 corrupted claims. It does not verify the analytical cluster expansion or the thermodynamic transfer.",
+  "review": "The repository discloses AI-generated proofs, code and drafts under Davis Rens's direction and review. Separate AI systems reviewed the argument and certificate program. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified dimensionless coefficients multiplying t²/U in the cubic pair-correlation ceiling. The even-side case is a sharper bound, not a second temperature measurement.",
+    "source": "replay/README.md",
+    "values": [["All sides N ≥ 4", "27900", 27900], ["Even sides N ≥ 4", "22800", 22800]]
+  }
+}

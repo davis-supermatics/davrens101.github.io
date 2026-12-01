@@ -1,0 +1,19 @@
+{
+  "theme": "effective",
+  "summary": "Which parts of the interaction set an upper bound on the temperature where tiny pair fluctuations first grow? In scalar linear Eliashberg theory, the sharp bound uses the total strength of the retarded pairing interaction weighted by energy, not the phonon contribution alone. For coupled channels the paper proves a higher, non-sharp ceiling under specified conditions on the normal state, and shows why arbitrary prescribed shifts need a different bound.",
+  "scope": "Linearized pairing onset in reciprocal, radially reduced Eliashberg models. The smaller coupled bound applies to finitely many centered channels with even densities of states, or to shifted channels whose normal effective frequency is a holomorphic upper-half-plane self-map. It requires bounded normal rows, a positive retarded pairing envelope and the stated folded normal dominance. Causality of the interaction alone does not suffice. Neither the best coupled coefficient nor any excess from causal shifts over the centered optimum is settled. This is not a thermodynamic, microscopic Hamiltonian or measured transition bound.",
+  "results": [
+    ["Sharp scalar ceiling", "kBTlin < C∞√(Nmax J), C∞ ≃ 0.1827262478", "Matched scalar normal and pairing transfers, with total retarded moment J, density-of-states height Nmax and any bounded positive semidefinite instantaneous subtraction. Theorem 1, p. 2; imports the scalar companion theorem."],
+    ["Centered and causally shifted coupled ceiling", "kBTlin < U√ρ, U = √(6466219/3576050)/(2π) ≃ 0.2140146706", "ρ is the norm of the density-of-states-height weighted pairing-envelope moment operator. Theorems 3 and 5, pp. 5–7; not asserted sharp."],
+    ["Sharp external-shift coefficient", "1/(π√2) ≃ 0.2250790790", "For unrestricted externally prescribed shifts with a self-consistent imaginary equation, or independently chosen Matsubara weights. Theorem 2 and pp. 7–8. The external-shift witness is not an admissible causal normal branch."],
+    ["Common soft limit", "lim sup kBTlin ≤ C∞√ρ", "Sharp in a common softening limit at fixed moment and spectral profile, uniformly over the stated centered densities of states. Theorem 7, pp. 9–10; not a finite-energy comparison."],
+    ["Forward-projected Coulomb moment", "JC log(2kF/δ)/(2kF²)", "Exact spherical Fermi-surface row at cutoff δ in 3D; it diverges as δ decreases to zero. Section 4, p. 11. The associated projected onset example does not apply to full-momentum jellium."]
+  ],
+  "replay": "GENERAL/FOLD-SHIFTED-VERIFICATION.txt records 11 Python replays, 70 named mutation rejections and six finite Lean checks. The finite evidence checks rational identities, coefficient budgets, examples of Poisson comparisons and the noncausal witness. It does not prove analytic continuation, the infinite-dimensional bounds or the imported scalar theorem.",
+  "review": "The preprint is explicitly not peer reviewed. The repository discloses AI contributions to proofs, certificates, code and manuscript work under Davis Rens' direction and review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Reciprocal retarded pairing interaction", "Measure its full moment across channels", "Normal-state causality permits a smaller upper bound"],
+    "caption": "Schematic of the distinction between the retarded moment input and the additional normal-state condition; not a measurement."
+  }
+}

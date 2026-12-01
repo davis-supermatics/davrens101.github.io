@@ -1,0 +1,18 @@
+{
+  "theme": "lattice",
+  "summary": "Can explicit pair hopping keep electron pairs correlated across a three-dimensional lattice at positive temperature? The paper gives a positive lower bound on pair order throughout a specified temperature window at each of fifteen parameter points. It covers both a model in which individual electrons do not hop and a model in which they hop with π flux through each plaquette.",
+  "scope": "The bounds concern an idealized cubic Penson-Kolb-Hubbard lattice in the thermodynamic limit on the full fermion Fock space. The two regimes are zero single-electron hopping with U ≥ −0.5J, and π-flux hopping with |κ|/g ≤ 0.50 and U ≥ 0, where J and g are the paper’s pair-hopping amplitude conventions. T₀ is a sufficient threshold, not a critical temperature. Nonzero zero-flux hopping remains open, and no material claim is made.",
+  "results": [
+    ["Weak onsite repulsion", "T₀/J = 0.155; m₀² ≥ 1.7286 × 10⁻³", "No single-electron hopping, U/J = −0.5; the lower bound holds throughout 0 < kBT ≤ T₀ (Table 1)."],
+    ["Strong onsite attraction", "T₀/J = 1.170; m₀² ≥ 1.4858 × 10⁻³", "No single-electron hopping, U/J = 100; the lower bound holds throughout 0 < kBT ≤ T₀ (Table 1)."],
+    ["π-flux hopping", "T₀/g = 0.590; m₀² ≥ 7.9024 × 10⁻⁴", "U/g = 10 and |κ|/g = 0.10; the lower bound holds throughout 0 < kBT ≤ T₀ (Table 2)."],
+    ["Counterexample to a previously printed constant", "1.329280 > 1", "Ratio of the Duhamel two-point function to the previously printed upper bound on a four-site ring at U = κ = 0, g = 1 and β = 2.0 (Table 3)."]
+  ],
+  "replay": "The public code recomputes interval enclosures for the lattice integrals and fifteen bounds, checks operator identities, diagonalizes small systems, and tests five deliberate changes. It does not verify the analytic or thermodynamic-limit proofs.",
+  "review": "The preprint has not been peer reviewed. The release discloses AI-generated proofs, certificates, code and manuscript work under Davis Rens’s direction and review, and reports a separate AI review of the repaired draft with seven fixes applied.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Zero electron hopping or π-flux hopping", "Infrared bound plus finite-temperature estimates", "Positive pair-order bound below T₀"],
+    "caption": "Schematic of the proof for the two hopping regimes. T₀ marks the guaranteed window, not a measured or predicted transition."
+  }
+}

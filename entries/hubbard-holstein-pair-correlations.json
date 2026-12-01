@@ -1,0 +1,20 @@
+{
+  "theme": "lattice",
+  "summary": "Can electron pairs stay correlated over long distances when local repulsion competes with phonon-mediated attraction? In the square-lattice Hubbard-Holstein model, the paper proves that on-site pair correlations decay exponentially with distance in several regimes. The estimates hold at every positive phonon frequency without changing the constants.",
+  "scope": "Equal-time on-site pair correlations on square tori of side M ≥ 4 in the grand-canonical ensemble. Fixed-particle-number conclusions apply only to the stated translation-invariant thermodynamic limits. The Hubbard limit is at fixed finite volume; low temperatures inside and near the edges of the Mott window and below τ = 1024t at half filling with U = Uc and finite phonon frequency remain open.",
+  "results": [
+    ["Attractive regime", "(240/59)(5/64)^d", "Upper bound at graph distance d for Ueff = U − Uc > 0 and βt²/Ueff ≤ 2⁻²⁷, at any common chemical potential (Theorem 1, p. 1)."],
+    ["Repulsive Mott window", "(240/59)(5/64)^d", "Same bound when Ueff < 0, with charge gap G = |Ueff|/2 − |μ| > 0 and βt²/G ≤ 2⁻²⁶ (Theorem 2, p. 2)."],
+    ["Dilute regimes", "(144/29)(3/32)^d; (288/61)(3/64)^d", "For Ueff ≤ 0 and G = |μ| − |Ueff|/2 > 0, at βt²/G ≤ 2⁻²⁶ and ≤ 2⁻²⁸ respectively (Theorem 3, p. 2)."],
+    ["High-temperature bound", "(1533/463)(48/511)^d", "For any local interaction and chemical potential when βt ≤ 1/1024 (Theorem 4, p. 2)."],
+    ["Combined half-filling condition", "τ ≥ min{1024t, 2²⁷t²/|U − Uc|}", "Sufficient condition for exponential decay; the second threshold is infinite at U = Uc (Corollary 1, p. 2)."]
+  ],
+  "replay": "The released replay checks finite exact and interval witnesses for the local bond matrices, cluster constants, phonon-action bounds and a free-electron counterexample to two specific bound formulas. The committed result notes document rejection of all 20 altered inputs. The code does not formalize the oscillator trace identity, the infinite-volume cluster expansion or the fixed-particle-number pressure argument.",
+  "review": "The preprint discloses AI-generated proofs, code and manuscript drafts under Davis Rens’ direction and independent review by separate AI agents. It has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "The finite replay reports these two source budgets for the dilute-regime proof at the stated scales. A budget below one is used for the fixed-particle-number argument; these are proof constants, not correlations.",
+    "source": "replay/ADIABATIC/HUBHOL/RESULT.md",
+    "values": [["L = 2¹⁰", "243/202", 1.202970297029703], ["L = 2¹¹", "243/458", 0.5305676855895197]]
+  }
+}

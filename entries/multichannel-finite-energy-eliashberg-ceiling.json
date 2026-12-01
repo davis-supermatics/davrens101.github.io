@@ -1,0 +1,19 @@
+{
+  "theme": "effective",
+  "summary": "How much can a retarded pairing interaction raise the temperature at which a model's normal state first becomes unstable to pairing? The paper bounds that temperature in a model with several coupled channels and different energy-dependent densities of states. It improves earlier bounds by using higher-frequency contributions to control the lowest-frequency part of the calculation.",
+  "scope": "The theorem concerns linear instability of a matched normal branch in a reciprocal multichannel Eliashberg model with bounded channel densities of states. The centered class uses even densities and zero real shift; the broader class uses the stated Harnack inequalities. These are upper bounds, not a many-body transition temperature, and the sharp constant for unequal, energy-dependent channels remains unknown.",
+  "results": [
+    ["Centered branch ceiling", "k_B T_lin < [√(41/30)/(2π)]√ρ; coefficient ≈ 0.1860593214", "ρ is the norm of the pairing interaction's moment matrix; Theorem 1 and Table 1."],
+    ["Causal branch ceiling", "k_B T_lin < [√(45/32)/(2π)]√ρ; coefficient ≈ 0.1887345454", "For branches satisfying the paper's Harnack bounds; Theorem 1 and Table 1."],
+    ["Limit of the proof method", "Cᵣₒᵤₜₑ > 0.185411 (centered); Cᵣₒᵤₜₑ > 0.188201 (Harnack relaxation)", "Applies to a fixed-weight edge argument, not to the model's true onset. The second floor is for the relaxed weight class, not actual causal branches; Theorem 9."],
+    ["Scalar benchmark in a soft-glue limit", "The limit equals C∞ if and only if J1 = ρ1", "For the connected, matched, centered box-density families in Corollary 6, J is the moment matrix and 1 the constant channel vector. The example does not establish equality at finite glue energy."]
+  ],
+  "replay": "The public supplement uses two exact rational coverings to check the finite inequalities. Lean 4 checks finite algebra and rational budgets; a separate Arb replay encloses the sample Rayleigh quotients used to bound the proof method. The repository specifies 21 main and nine separate guarded mutations. The infinite operator, the Harnack and Poisson arguments, and the soft-limit proof remain analytic.",
+  "review": "The preprint is not peer reviewed. The paper and repository disclose AI-generated proofs, certificates, code and drafts under Davis Rens' direction and review, plus independent reviews by separate AI agents. The repository records final manuscript delta acceptance on 19 November 2026.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified leaf counts for the two branch classes in the primary symmetric rational covering of [1, 3] × [0, 1/2]. These are subdivision counts, not temperatures or measurements.",
+    "source": "replay/OPTIMUM2/FINITE-ENERGY/RIGOR.md",
+    "values": [["Causal", "99 leaves", 99], ["Centered", "107 leaves", 107]]
+  }
+}

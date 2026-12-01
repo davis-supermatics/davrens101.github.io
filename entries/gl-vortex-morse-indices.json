@@ -1,0 +1,18 @@
+{
+  "theme": "certificates",
+  "summary": "How many independent perturbations lower the energy of a planar vortex to second order? The paper uses exact rational certificates to count these directions for nonmagnetic Ginzburg-Landau vortices of degrees four through eight, under stated analytic hypotheses. The counts meet the conjectured upper bound at degrees four through six and fall below it at seven and eight.",
+  "scope": "The standard planar nonmagnetic model only. The full real index uses the report’s profile, variational and Fourier-channel hypotheses. The bounded-kernel result applies only to degree four. No positive spectral gap, kernel result at higher degrees, or statement about magnetic vortices or measured materials follows.",
+  "results": [
+    ["Full real Morse indices", "12, 20, 30, 36, 48", "Degrees 4, 5, 6, 7 and 8 respectively; Theorems 1–2 and Table 1. Each intermediate radial block contributes two real angular copies."],
+    ["Comparison with the conjectured bound", "n(n−1) − index = 0, 0, 0, 6, 8", "In degree order 4–8; Table 1 and Figure 1. The deficits at 7 and 8 do not settle the conjecture in general."],
+    ["Bounded zero modes at degree four", "Only phase and translation modes; trivial L² kernel", "Theorem 1; conditional on the stated analytic inputs. No kernel assertion for degrees 5–8."]
+  ],
+  "replay": "replay_all.py checks input hashes and runs seven subprocesses, including rational profile barriers, upper and lower index bounds, the separate degree-four FLINT verifier, and higher-degree FLINT checks with negative controls. It checks finite arithmetic, not the analytic bridge to the full-plane operator. Lean covers degree-four polynomial statements and selected algebra, and checks only 15 of 97 files in the higher-degree development.",
+  "review": "The supplement states that the technical report has not been peer reviewed. The author discloses his review and substantive AI assistance. The separate FLINT implementation checks shared mathematical reductions with different code, not an independent mathematical derivation.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Full real Morse index by vortex degree, conditional on the report’s analytic hypotheses. Values count negative directions, not their growth rates.",
+    "source": "data/morse-indices.json",
+    "values": [["Degree 4", "12", 12], ["Degree 5", "20", 20], ["Degree 6", "30", 30], ["Degree 7", "36", 36], ["Degree 8", "48", 48]]
+  }
+}

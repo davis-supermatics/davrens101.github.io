@@ -1,0 +1,19 @@
+{
+  "theme": "barriers",
+  "summary": "Can a pairing bound proved after excluding highly excited lattice vibrations be extended to the full thermal state of the Holstein model? The preprint gives explicit examples where several proof strategies fail and shows that the probability of exceeding a local phonon cutoff is at least quadratic in the hopping strength in a specified regime. It proposes an estimate on electron hopping histories as a way forward, but does not show that the estimate is necessary or sufficient.",
+  "scope": "An obstruction analysis for the unprojected spinful Holstein model, motivated by a strong-coupling ceiling for a projected model with no singly occupied sites and a local phonon cutoff. The counterexamples concern specified estimates at specified constants, not an impossibility theorem. Neither the full-Gibbs pairing ceiling nor positive-temperature charge order is settled, and no physical critical temperature is established.",
+  "results": [
+    ["Starting bound, with the projection", "k_B T_pair^cold ≤ 2²⁶ (t²/U) exp(−7U/(8Ω))", "Earlier square-lattice result taken as input, not re-derived or lifted; Sections 1.1 and 2.3."],
+    ["Obstructed proof routes", "Five route families", "Explicit witnesses obstruct the stated rotation, Gaussian-domination, reflection-positivity, log-concavity and cut-rotation estimates; Section 3."],
+    ["A hopping history defeats segment factorization", "Log-weight excess in [9.295999605219290, 9.295999605219293]", "Four-hop witness relative to the maximum weight of a free directed block, at U = 40, Ω = 1 and β = 1; Section 5.3."],
+    ["Population above the bare phonon cutoff", "⟨1_{N_z > M}⟩ ≥ (1/4096)(t/U)²", "For M = floor(U/(64Ω)), in a fixed window a ≤ βΩ ≤ b at sufficiently small Ω/U and t < c₁Ω³/U²; on the dimer and uniformly in volume on the stated vertex-transitive graphs; Section 6.2."],
+    ["Two-site distortion bound", "E₁ − E₀ ≤ U exp(−c₀U/Ω), with c₀ ≥ 0.655327", "Ground doublet for 0 < t/U ≤ 1/4 and U/Ω ≥ 31, a sufficient threshold; the many-body locality estimate is still missing; Sections 4.2 and 4.5."]
+  ],
+  "replay": "Six public scripts check finite identities, rational enclosures, signs, determinants and numerical diagonalizations, including eight converged dimer points. An independent script recomputes charge-order coefficient enclosures in a different representation. The replays do not certify the many-body analysis, a thermodynamic pairing ceiling or charge order.",
+  "review": "The repository discloses AI assistance under Davis Rens's direction and review, and says separate AI systems reviewed the argument and replay scripts. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Exclude high phonon occupation", "Restore all thermal histories", "A many-body control bound is still needed"],
+    "caption": "Schematic of the unresolved step from the cold-projected estimate to the full thermal state. It is not a plot of computed or measured temperatures."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "theme": "effective",
+  "summary": "If the strength of the electron-phonon interaction and its second frequency moment are fixed, does putting all the phonon weight at one frequency give the highest pairing onset? A single frequency is optimal without Coulomb repulsion and remains optimal throughout a certified small-repulsion region. At larger repulsion, two-frequency spectra can give a higher onset even with the same frequency cutoff. No spectrum exceeds the original zero-repulsion ceiling.",
+  "scope": "Isotropic, infinite-band linearized Migdal-Eliashberg model with a flat electronic density of states and a hard cutoff common to the spectra compared. Coulomb repulsion acts only in the pairing equation, not in the normal self-energy. The results concern the linear instability onset T_lin, not a nonlinear transition, a measured critical temperature or a material. Optimality away from the proved regions and certified counterexamples remains open.",
+  "results": [
+    ["Small-repulsion optimality", "μ*/λ ≤ 1/64", "For 3/10 ≤ λ ≤ 3 and every common cutoff R ≥ 0, a single-frequency spectrum attains the maximum; Theorem 8.11."],
+    ["Equal onsets at a cutoff jump", "q_lin = 962/625", "A single line and a distinct two-line spectrum tie at λ = 2, μ* = 1/32 and R² = 404521/1250; Theorem 8.11."],
+    ["Two lines beat one", "q_E ≤ 0.0095; two-line spectrum unstable at q = 1/100", "At λ = 3, μ* = 2 and cutoff ω_c/Ω_E = 1.5 with shared coupling and second moment, the certified temperature gain is at least 2.59%; Section 5, Table 1."],
+    ["Failure below half the coupling", "μ*/λ = 0.478602 (rounded); onset gain ≥ 2.353%", "First of four certified examples below μ*/λ = 1/2, at λ = 25.6 and R² = 11.3; Section 8.1, Table 4."],
+    ["The ceiling survives repulsion", "k_B T_lin ≤ C(λ)√M ≤ C∞√M", "For every μ* ≥ 0; the prior zero-repulsion constant is C∞ = 0.18272624777232952. Corollary 4.4 and Equation (8)."]
+  ],
+  "replay": "The public supplement uses independently written rational and integer verifiers for stored brackets, counterexample witnesses, the cutoff audit, the small-repulsion threshold and second-variation positivity. Deliberately altered inputs are tested for rejection. The direct Matsubara cross-check and phase scan are finite-precision calculations, not exact certificates or a proof of the open optimality boundary.",
+  "review": "The preprint has not been peer reviewed. It discloses independent AI-agent reviews of the manuscript, proof notes, certificate chain and separately implemented verifiers, with reports and a Version 2 verdict summary in the repository.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Direct finite-precision replay ratios of two-line to single-line onset temperature in three common-cutoff examples. Each pair shares its own parameters. The plotted ratios are numerical, not certified gains or measurements.",
+    "source": "records/common-cutoff/RESULT.md",
+    "values": [["λ = 3, μ* = 2", "1.21", 1.21], ["λ = 2, μ* = 3/2", "2.92", 2.92], ["λ = 4, μ* = 4", "9.96", 9.96]]
+  }
+}

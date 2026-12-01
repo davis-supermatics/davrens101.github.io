@@ -1,0 +1,24 @@
+{
+  "theme": "effective",
+  "summary": "In one continuum model of electrons coupled to bosons, numerical work found that stronger coupling eventually stopped raising the predicted onset of pairing. This paper proves that the limiting value is a strict ceiling at every finite coupling and identifies its exact coefficient. The temperature marks an instability of the model's normal state, not a superconducting transition in a material.",
+  "scope": "Applies to the regularized infinite-band Gnezdilov–Boyack equation at infinite flavor number. The scale E = k_D²/(2m₀) equals the Fermi energy only when the boson momentum cutoff k_D equals k_F. This does not control equilibrium transitions, competing states, a finite band edge, or finite-flavor phase coherence.",
+  "results": [
+    ["Strict ceiling at finite coupling", "k_B T_lin < C₁E/(2π)", "Every finite λ > 0 in the regularized continuum equation; §1."],
+    ["Limit at strong coupling", "k_B T_lin → C₁E/(2π)", "As λ → ∞ at fixed E and phonon cutoff energy; §1."],
+    ["Enclosure of the limiting coefficient", "0.0407176402 < C₁/(2π) < 0.0407176581", "Dimensionless; conditional on the analytic tail proof in the companion gamma certificate; abstract and §2."]
+  ],
+  "replay": "The Python replay checks exact rational identities and divides imported γ = 1 endpoints outward. Its negative controls are designed to reject 12 altered signs or factors. The bundled gamma replay log records checks of the imported interval, and Lean verifies five finite identities. Neither the finite checks nor the replay log formalize the continuum spectral proof or the companion analytic tail.",
+  "review": "Zenodo labels the preprint as not peer reviewed. The repository discloses AI contributions to the proof, certificates, code, Lean sources and manuscript, under Davis Rens' direction and review.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Companion gamma-model replay: bars show the printed centers of baseline lower-bound intervals for dimensionless k_B T_lin/g; labels preserve the intervals from the log. Only γ = 1 enters the continuum ceiling, and these are not the tight endpoints used in the paper.",
+    "source": "gamma/mac-replay.log",
+    "values": [
+      ["γ = 0.5", "[0.799548449131638942 +/- 3.41e-19]", 0.799548449131638942],
+      ["γ = 1", "[0.255836440613395658 +/- 4.86e-19]", 0.255836440613395658],
+      ["γ = 1.5", "[0.199990961094447808 +/- 1.49e-19]", 0.199990961094447808],
+      ["γ = 2", "[0.182726247742154218 +/- 7.70e-20]", 0.182726247742154218],
+      ["γ = 3", "[0.170998736895348379 +/- 4.88e-19]", 0.170998736895348379]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "Can electron-pair correlations be bounded when vibrations change hopping between neighboring sites, even without an on-site interaction? In a square-lattice bond-SSH model, the paper proves that on-site singlet pair correlations decay exponentially when both hopping and bond coupling are small relative to temperature. In the free, half-filled zero-temperature limit, the correlations instead decay as the inverse square of distance along a staircase path, so small bond coupling alone cannot give a uniform exponential bound.",
+  "scope": "The finite-volume estimate concerns equal-time on-site singlet pairs on spinful square tori of side L ≥ 4 with one harmonic oscillator per bond. It is grand canonical and uniform in volume, chemical potential, and positive oscillator frequency. The canonical result is a thermodynamic limit at interior total or balanced spin fillings. The free endpoint is not evidence for pair order, and the four-site sector comparison is not a gap result for the full finite-frequency phonon Hamiltonian. The paper does not locate a transition or make a material prediction.",
+  "results": [
+    ["Exponential decay at high temperature", "|⟨Δₓ†Δᵧ⟩| ≤ (341/103)(32/341)^d", "For graph distance d ≥ 1 and β(|t| + g²/K) ≤ 2⁻¹⁰, with inverse temperature β, hopping t, bond coupling g, and spring constant K (Theorem 1, §1)."],
+    ["Absolute correlation row sum", "≤ 24718511/9834543 < 3", "Sum over all sites from one fixed site, including the diagonal, under the same hypothesis (Theorem 1, §1)."],
+    ["Canonical transfer", "Same bound at each fixed nonzero displacement", "In the thermodynamic limit, for total filling in (0, 2) or balanced spin filling in (0, 1) per spin (Theorem 1, §1)."],
+    ["Free zero-temperature correlation", "4/(π⁴d²)", "At g = μ = 0 and t > 0, along (m, m−1) at d = 2m−1; take the thermodynamic limit before zero temperature (Proposition 1, §4)."],
+    ["Instantaneous even and odd-containing sectors", "Both minima equal −6g²/K", "For the specified electronic operator on a four-site ring with four particles, also with balanced spins (Proposition 2, §4)."]
+  ],
+  "replay": "The public replay uses exact integers, rationals, and outward-rounded intervals to check selected finite identities and constants. Mutant mode checks rejection of 12 deliberate defects. A separate dimer and four-site ring calculation is a floating-point sanity check with a finite oscillator basis. Neither script formalizes the cluster expansion or the canonical thermodynamic argument (README.md).",
+  "review": "The paper discloses that AI agents generated the proofs, code, and drafts under Davis Rens’ direction and that separate AI agents reviewed the work. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Small hopping and bond coupling relative to temperature", "Group connected hopping paths", "Exponential decay for on-site pair correlations"],
+    "caption": "Schematic of the high-temperature proof, not a plot of correlations or a phase diagram."
+  }
+}

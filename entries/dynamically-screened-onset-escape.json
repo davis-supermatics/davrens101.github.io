@@ -1,0 +1,18 @@
+{
+  "theme": "effective",
+  "summary": "Can a model put a single ceiling on the start of pairing when a phonon frequency can grow without bound, even if the couplings and electronic band stay fixed? This dynamically screened model has no such ceiling across three specified phonon families. Each spectrum covered by the result still has its own finite ceiling, so the divergence is across different spectra, not within a single one.",
+  "scope": "Fixed positive band and plasma parameters, finitely many phonon modes with energy-independent strengths, and a bounded gap on the energy-dependent normal-state branch obtained by starting from the free widths. The continuum equation retains both screened Coulomb frequency terms. The results do not cover arbitrary signed spectra, other branches, finite sparse-frequency solvers, or material transition temperatures.",
+  "results": [
+    ["One fast positive mode", "Ωⱼ = ej³; kBTₗᵢₙ(j) > ej⁴ → ∞", "One mode of fixed positive strength; e is a positive energy scale and the inequality holds for sufficiently large j (Theorem 2)."],
+    ["Two oppositely signed modes scaled together", "Ω₊(j) = ej³, Ω₋(j) = 2ej³; kBTₗᵢₙ(j) > ej⁴ → ∞", "Strengths +1 and −1/8 give a uniform transfer dominance margin; for sufficiently large j (Theorem 3)."],
+    ["One fast positive mode with fixed negative modes", "Ωⱼ = E_* j³; kBTₗᵢₙ(j) > E_* j⁴ → ∞", "E_* is a fixed positive energy scale. The finite, nonempty list of fixed-frequency negative modes has total strength smaller in magnitude than the positive mode. The inequality holds for sufficiently large j (Theorem 4)."],
+    ["Per-spectrum upper bound", "kBTₗᵢₙ(j) ≤ t₀,ⱼ < ∞", "The high-temperature bound excludes a nonzero bounded gap for each spectrum covered by the escape theorems; it is not uniform in j (Theorems 1–4)."]
+  ],
+  "replay": "The committed reference run in replay/RECEIPT.txt records three baseline successes and 28 deliberately failing controls. The single-mode check includes a 256-frequency comparator with energy-independent normal widths and no Coulomb term in the normal equation. The two signed-mode scripts check finite formulas at 70-digit precision. None computes the continuum normal branch, the true onset, or the proof of an eigenvalue crossing.",
+  "review": "The preprint discloses that AI agents generated the proofs, code, and drafts under Davis Rens's direction, and that separate AI agents reviewed the work. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Fixed band, plasma and strengths", "Increase a positive mode frequency", "Finite ceilings per spectrum, no common ceiling"],
+    "caption": "Schematic of the three proved phonon families. No material, computed onset curve, or measured temperature is shown."
+  }
+}

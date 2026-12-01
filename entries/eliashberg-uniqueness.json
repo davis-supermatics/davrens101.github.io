@@ -1,0 +1,22 @@
+{
+  "theme": "effective",
+  "summary": "Can several superconducting states tie for the lowest energy in an attractive Eliashberg model? At a fixed temperature, the paper proves that the normal state wins up to and including the stability threshold. Beyond it, exactly one superconducting state minimizes the energy, apart from a shared phase rotation that does not change the energy. A three-band example shows why a stationary solution with a different gap sign need not be the lowest-energy state.",
+  "scope": "Zero Coulomb pseudopotential and identical pairing and mass-renormalization kernels. Finite-band results require reciprocity, the stated attraction and connectivity hypotheses, and mirror-symmetric finite windows or positive-lag summability on the admissible infinite chain. The non-atomic Fermi-surface result additionally uses uniform integrated row bounds, compact angular operators and measurable irreducibility. No classification of arbitrary stationary states or claim of a single transition temperature.",
+  "results": [
+    ["Fixed-temperature criterion", "r ≤ 1: normal; r > 1: one common-phase superconducting minimum", "Theorems 1, 5 and 6, pp. 3–5; r is the even stability ratio. The normal state remains the unique minimum at r = 1."],
+    ["Continuum minimizing sequences", "Weighted L² and L¹ convergence", "Theorem 6, p. 5; for sequences minimizing the non-atomic density functional, not arbitrary mesh solutions."],
+    ["Hard-cutoff energy difference", "(3.67139685705 × 10⁻⁶) ± 5.19 × 10⁻¹⁸", "Proposition 9, p. 6; dimensionless spin energy of the sign-reversed state minus the common-phase state, at T = 1 meV and 175 positive frequencies."],
+    ["Frozen-exterior energy difference", "(3.66704952964 × 10⁻⁶) ± 1.49 × 10⁻¹⁸", "Proposition 9, p. 6; same three-band model with the exterior pinned to the normal state. Both differences are interval enclosures, not measurement errors."]
+  ],
+  "replay": "scripts/replay.py checks source hashes, runs nine diagnostics and recomputes an independent interval check of root existence and energy ordering for both boundary choices. The reference enclosures are in certificates/branch-enclosures.json. Most diagnostics are floating-point checks. Separate Lean files verify finite algebra, convexity and conditional statements, not the full infinite-chain or Fermi-surface proofs or the interval root certificates.",
+  "review": "The source identifies the work as a Zenodo preprint. It discloses author review, AI-generated mathematical and software work, and a separately implemented interval check. No journal peer review is disclosed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified lower endpoints of the dimensionless energy difference between the sign-reversed and common-phase stationary states for two boundaries in one three-band example. The full enclosures are in the supplement.",
+    "source": "certificates/branch-enclosures.json",
+    "values": [
+      ["Hard cutoff", "0.000003671396857054960576233273607922160278859139481504636424", 0.000003671396857054960576233273607922160278859139481504636424],
+      ["Frozen exterior", "0.000003667049529638745170356901481231589837186376415133195814", 0.000003667049529638745170356901481231589837186376415133195814]
+    ]
+  }
+}

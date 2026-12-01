@@ -1,0 +1,19 @@
+{
+  "theme": "barriers",
+  "summary": "Can the upper bound on electron-pair order fall linearly with phonon energy as lattice vibrations slow down? This paper proves several useful estimates at that scale and gives eight counterexamples to specific proof shortcuts. The examples show what those shortcuts miss, not that the proposed linear bound is false.",
+  "scope": "Pure spinful Holstein and bond Su-Schrieffer-Heeger models on the square lattice, with independent harmonic phonons. The open target is a ceiling proportional to Ω, possibly times a fixed power of log(1/Ω), at fixed positive bare hopping and coupling and regular density. The estimates have their own ensemble and history assumptions; atomic results are not claims about a fixed-hopping lattice or real materials.",
+  "results": [
+    ["Joint phonon-excursion bound", "P(∩ⱼ Fⱼ) ≤ ∏ⱼ 4 exp(−xⱼ), xⱼ ≥ 16", "Fⱼ describes a field excursion on a slab. Slabs for the same oscillator are disjoint, with no conditioning on its time average (Theorem 1, Eq. 10, pp. 4–6)."],
+    ["Averaged electrons need not obey Wick’s rule", "⟨n↑n↓⟩ − ⟨n↑⟩⟨n↓⟩ = ¼ tanh(βU/4) > 0", "An isolated centered Holstein site; Wick’s rule applied to the averaged one-electron density gives zero (Proposition 10, Eq. 23, p. 10)."],
+    ["Failure of uniform slow-field convexity", "S_eff″(0)/β < 0", "An explicit bond-SSH example on a 16-site torus at balanced density 1/2 under τ ≤ U/32 and τ³ ≤ UΩ²/1024, where τ = k_B T (Proposition 11, pp. 11–12)."],
+    ["Small atomic pair spectral weight", "145 exp(−16) < 10⁻⁴", "Summed weight for sidebands m ≤ 2 at U/Ω = 8 on an isolated Holstein site at zero temperature. It does not bound lattice transport (Proposition 14, p. 13)."],
+    ["Linear-in-Ω pairing ceiling", "Remains open", "No physical counterexample to the proposed ceiling or its logarithmically modified form is supplied (What remains open, p. 13)."]
+  ],
+  "replay": "The public LINEAR5 and STAGE3 scripts check finite exact-rational identities and multiprecision interval spot points with 24 and 12 guarded mutations, respectively. They do not formalize the continuous-time or infinite-dimensional proofs, and they do not certify a lattice pairing ceiling (replay/linear5/RESULT.md, replay/stage3/RESULT.md, and README.md).",
+  "review": "The paper and repository disclose separate AI-agent reviews of the underlying arguments and of the manuscript, and AI-generated proofs, code, and drafts under Davis Rens’ direction and review. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Phonon excursions can be bounded without pair insertions", "Small excursions do not bound two-time pair insertions", "A linear lattice pairing ceiling remains open"],
+    "caption": "Schematic of the distinction between controlling phonon paths and controlling their contribution to electron-pair correlations. No measurements are shown."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "theme": "barriers",
+  "summary": "Can an average over the static phonon field prove that the Holstein pair-decay temperature falls at least as fast as the phonon frequency? The preprint bounds the average density response and the first correction to pair correlations. It shows why those estimates do not bound higher-order terms by the same method, so the proposed linear ceiling remains open.",
+  "scope": "Finite-graph spinful Holstein model. The dynamic Fisher bound uses an on-site Hubbard term U₀ ≤ 0 and controls the interacting conditional density response, not the bare static response under the dynamic average. The first-correction estimate averages over the static measure. The extensive covariance example uses a synthetic two-phase distribution, not proven phase coexistence in the model. There is no new pairing-temperature bound or material prediction.",
+  "results": [
+    ["Averaged density response", "E[χ_eff] ≼ U⁻¹ I", "Matrix bound for the static and interacting conditional phonon-field averages; the interacting bound assumes U₀ ≤ 0. Theorems 2.1 and 2.3."],
+    ["First derivative of the normalized pair minor", "τ‖∂ᵥQ_b‖²_HS ≤ (1/8) vᵀχ_b v", "Hilbert-Schmidt norm at fixed static field, with U₀ = 0 and τ = k_B T; Theorem 3.2, Eq. (18)."],
+    ["First correction under the static average", "E₀[|ΔS⁽¹⁾|] ≤ (1/24 + ζ(3)/(8π³))(Ω/τ)²", "One phonon contraction only, with U₀ = 0; Theorem 4.1, Eq. (26)."],
+    ["Second-derivative obstruction", "Θ(τ⁻²)", "Growth of the scaled squared Hilbert-Schmidt norm τV‖∂₁²Q₀‖²_HS in a two-dimensional metal with smooth, nonzero density of states at the Fermi level; Proposition 4.2, Eq. (27)."]
+  ],
+  "replay": "The public replay checks exact identities and interval enclosures, then compares formulas and illustrates the obstructions on small finite systems. The numerical checks are sanity checks, not proofs over all finite graphs. A separate mode checks rejection of 10 altered claims.",
+  "review": "The repository discloses AI-generated proofs, code and drafts under Davis Rens’s direction and review. Separate AI agents reviewed the cited records. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Average over static phonon fields", "Bound the first correction", "Higher-order control remains open"],
+    "caption": "Schematic of the proof strategy and where it stops. It does not show measurements or a pairing ceiling."
+  }
+}

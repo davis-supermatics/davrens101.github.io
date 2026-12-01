@@ -1,0 +1,20 @@
+{
+  "theme": "certificates",
+  "summary": "Must a lattice be hexagonal for its linearized modes to have real frequencies in the lowest-Landau-level equation? The paper certifies real Bloch spectra for two non-hexagonal lattices, so hexagonal symmetry is not required for this spectral property. It also maps regions of certified stability and instability while leaving some shapes undecided.",
+  "scope": "Spectral stability of the Hamiltonian lowest-Landau-level equation, not nonlinear stability, experimental vortex behavior, or Ginzburg-Landau flow. At the zero Bloch character a nonzero nilpotent block allows linear-in-time growth, so the result is not uniform boundedness. The long-wave transition does not rule out instability at finite wavelength and is not the full stability boundary.",
+  "results": [
+    ["Non-hexagonal shapes with real Bloch spectra", "τ₋ = −2/5 + 19i/20; τ₊ = 2/5 + i", "Theorem 1.1 and Table 1; the quantity Σ that gives the squared mode frequency is positive at each nonzero Bloch character and has a positive quartic leading term near zero."],
+    ["Partial shape classification", "4178 stable; 25088 unstable; 11238 undecided", "Section 6.2 and Figure 1; exact counts of adaptive closed boxes. Undecided coordinate area is 5619/134217728, not a physical width."],
+    ["Unstable cusp", "Im(τ) ≥ 3", "Section 6.1; Σ is negative for an explicit choice of Bloch character in this region."],
+    ["Long-wave transition", "397 patches and 396 joins", "Section 6.3; interval certificates for Γ₄ on the physical part of the covered interval, not for a complete stability boundary."],
+    ["Hexagonal dispersion checks", "Two simple inflection points; |μ″| + |μ‴| ≥ 1.20", "Theorem 5.1; derivative bound on [0, 1] for the smooth periodic extension of the hexagonal dispersion function."]
+  ],
+  "replay": "scripts/verify.py runs two interval implementations for the chosen shapes and hexagonal input checks, plus numerical diagnostics and exact cover checks. gstmap/replay.py in evidence mode checks the partition, all unstable leaves, the long-wave curve patches and joins, negative controls and the cusp, but skips the full primary interval check for stable leaves. The source reports a second interval check for 12 of 4178 stable leaves, not a second complete cover. Lean verifies conditional algebra and coverage, not the Gaussian symbol or the interval evaluations.",
+  "review": "The supplement states that the technical report has not been peer reviewed. It discloses author review, substantive AI assistance and checks by agents separate from generation, not independent human derivations.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Counts of boxes in the committed adaptive shape partition. Boxes differ in size, so these counts do not represent area or the odds of stability.",
+    "source": "figures/partial-map-receipt.json",
+    "values": [["Stable (S)", "4178", 4178], ["Unstable (U)", "25088", 25088], ["Undecided (X)", "11238", 11238], ["Outside domain (K)", "66", 66]]
+  }
+}

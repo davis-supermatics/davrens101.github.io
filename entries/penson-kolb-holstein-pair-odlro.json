@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "Can electron pairs remain correlated across a three-dimensional lattice at positive temperature when each site also has a quantum oscillator? The paper proves that they can at fifteen specified parameter points, without capping the oscillator energy levels. Explicit pair hopping supplies the ordering mechanism; the on-site phonons shift the local interaction and also enter the cost of proving order.",
+  "scope": "The result is for staggered correlations of bare onsite pairs on a periodic cubic lattice, with positive explicit pair hopping and either zero single-electron hopping or π-flux single-electron hopping in the stated parameter range. The oscillator cutoff is removed before the lattice limit. The reported temperatures delimit guaranteed windows, not critical temperatures; nonzero zero-flux hopping, dressed-pair order and material superconductivity are not established.",
+  "results": [
+    ["Soft phonon", "m²_ODLRO ≥ 2.5146 × 10⁻²", "ω/J = 0.01, g/J = 0.002, U = κ = 0; 0 < kBT ≤ 0.004J (Table 1, row 3)."],
+    ["Phonon shift with weak onsite repulsion", "Ueff/J = −0.4688; m²_ODLRO ≥ 7.0740 × 10⁻³", "U/J = −0.52, ω/J = 50, g/J = 1.60, κ = 0; 0 < kBT ≤ 0.050J (Table 1, row 2)."],
+    ["π-flux with single-electron hopping", "m²_ODLRO ≥ 2.7919 × 10⁻⁴", "|κ|/J = 0.50, U/J = 20, ω/J = 10, g/J = 0.45; 0 < kBT ≤ 0.080J (Table 1, row 15)."],
+    ["Range of the certificate, not a physical boundary", "Uph/J = 0.1004, 0.1043, 0.1125", "Largest tested couplings with a positive floor at ω/J = 1, 2, 5, respectively, for zero hopping, U = 0 and T₀/J = 0.06 (Section 7.3)."]
+  ],
+  "replay": "The public supplement recomputes the fifteen interval bounds and lattice integrals, checks small matrices and operator identities, probes the coupling boundary and its cost terms, and tests seven deliberate changes to the calculation. These checks do not prove the cutoff removal, the infinite-lattice argument or anything about a material.",
+  "review": "The preprint says it has not been peer reviewed. The release discloses AI-generated proofs, certificates, code and manuscript work under Davis Rens’s direction and review, and reports two independent AI reviews of the repaired release. It does not claim hand verification of every algebraic step.",
+  "visual": {
+    "kind": "chart",
+    "caption": "On-site phonon shift Uph/J at the last tested coupling with a positive certificate, from the saved crossover probe. U = κ = 0, T₀/J = 0.06 and α = 1/2. These three values are limits of this calculation, not phase boundaries.",
+    "source": "replay/probe_xover.txt",
+    "values": [["ω/J = 1", "0.1004", 0.1004], ["ω/J = 2", "0.1043", 0.1043], ["ω/J = 5", "0.1125", 0.1125]]
+  }
+}

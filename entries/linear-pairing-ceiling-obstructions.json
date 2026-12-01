@@ -1,0 +1,15 @@
+{
+  "theme": "barriers",
+  "summary": "Can slower phonons force the temperature for pair order to fall in direct proportion to their frequency? This paper shows why several proof strategies cannot establish that result on their own: some fixed phonon fields amplify the first correction, and a positive fermion determinant need not keep the propagator small. Averaging the first correction does remove that divergence in a restricted regime, and a separate high-temperature bound survives, but the proportional bound remains open.",
+  "scope": "The obstructions concern specified arguments in Holstein and bond SSH lattice models; they do not disprove a linear ceiling or establish pair order. The surviving frequency-independent bound concerns on-site pair correlations in the Hubbard-Holstein-SSH model, not measured superconducting transitions.",
+  "results": [
+    ["Fixed-field resonance", "a_left(W) ≥ UΩ²/(1200τ³)", "Open three-site Holstein path at 0 < Ω ≤ τ ≤ t/4; the square-torus witness gives the denominator 2400; Theorems 3.4 and 3.5"],
+    ["Averaged first cumulant", "E[a_x] ≤ (8348/675)Ω²/τ²", "At κ = U/4 on the square torus, with t ≤ κ/64 and √252 Ω ≤ τ ≤ U/64; this does not bound the pair correlator; Theorem 4.5"],
+    ["Positive determinant is insufficient", "det(1 + U) > 15; |G(1,0)₀₀| > 52.89", "Interval-certified two-slice witness at B = 6 and v = 1/2; Section 5.2"],
+    ["Frequency-independent pair ceiling", "kBTpair ≤ 1024(|t| + G_b)", "All real effective on-site interactions and positive phonon frequencies; grand canonical and fixed interior densities in the thermodynamic limit; Theorems 6.1 and 6.4"],
+    ["Failure of selected reflection arguments", "Negative principal minors", "Direct kernel on a dimer and particle-hole kernels on a four-site zero-flux ring; Section 4.3, with no claim about all possible reflection constructions"]
+  ],
+  "replay": "The README and committed records document finite identities, rational constants, outward-rounded interval enclosures, numerical diagnostics and deliberate corruptions tested by mathematical guards. This evidence does not formalize the analytic proofs, control higher averaged cumulants, or establish a linear ceiling.",
+  "review": "The preprint discloses AI-generated proofs, code and drafts under Davis Rens’s direction and independent reviews by separate AI agents. The README reports that the version 3 review called for minor fixes, which were applied before release. It has not been peer reviewed.",
+  "visual": {"kind":"chart","caption":"Two committed 3 × 3 principal-minor values for the one-spin particle-hole reflection kernel: a positive dimer control and a negative four-site ring witness. They are specific finite-matrix checks, not measured pair correlations.","source":"records/annealed-static/CHECKS.txt","values":[["Two-site dimer","35.76887199956216591042958",35.76887199956216591042958],["Four-site ring","-203.8547627358099407795434",-203.8547627358099407795434]]}
+}

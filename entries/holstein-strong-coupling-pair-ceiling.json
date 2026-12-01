@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "How hot does the two-dimensional Holstein model have to be before on-site electron pairs stop being correlated over long distances? The paper proves exponential decay in the full thermal state and gives a lower temperature threshold than the earlier bound for the same model. The threshold is lower still when the periodic square has even side length.",
+  "scope": "Spinful nearest-neighbor Holstein model on a square torus of side N ≥ 4, at any chemical potential and any positive phonon frequency, with no smallness assumption on t/U. The same bounds extend to translation-invariant fixed-density limits at interior total electron densities. This excludes equal-time on-site pair long-range order in the stated range; it does not locate a phase transition or prove order below the bound.",
+  "results": [
+    ["Ceiling on all square tori", "k_B T_pair ≤ 6000 t²/U", "Theorem 1, p. 2; for N ≥ 4, with hopping t and polaronic energy U."],
+    ["Ceiling on even square tori", "k_B T_pair ≤ 4500 t²/U", "Theorem 1, p. 2; even N ≥ 4, with the same decay bound."],
+    ["Pair correlation bound", "|⟨Δ†ₓΔᵧ⟩| ≤ (57/500)(99/100)^d", "Theorem 1, Eq. (3), p. 2; distinct sites at torus distance d. The row sum is at most 4515.4."],
+    ["Faster decay at a higher threshold", "q = 1/2 at C = 26000 or 19800", "Theorem 3, p. 14; all or even tori, respectively. These faster-decay points do not carry the fixed-density extension."]
+  ],
+  "replay": "The public replay (10.5281/zenodo.24414618) checks finite bond identities, connected-support counts through six edges, interval bounds, and the numerical budgets for both lattice classes and the fixed-density extension. Its transcript reports rejection of 12 deliberately altered checks. It does not formalize the analytic proof or identify an actual transition temperature.",
+  "review": "The repository discloses AI-assisted proof, code and drafting under Davis Rens's direction, with independent reviews by separate AI systems. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified ceiling multipliers C in k_B T_pair ≤ C t²/U, with the same pair-decay ratio 99/100 and prefactor 57/500. The even-side case is a sharper bound for a subset of square tori.",
+    "source": "README.md",
+    "values": [["All square tori, N ≥ 4", "6000", 6000], ["Even square tori, N ≥ 4", "4500", 4500]]
+  }
+}

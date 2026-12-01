@@ -1,0 +1,23 @@
+{
+  "theme": "effective",
+  "summary": "Can the unpaired state of a dynamically screened electron-pairing model survive as one lattice vibration becomes very fast? If the fixed negative phonon contributions outweigh the positive one, no admissible bounded normal-state solution exists above an explicit threshold. If the signed strengths exactly cancel, the normal branch persists in the relevant range and the paper bounds the energy for linearized pairing onset from both sides.",
+  "scope": "A mathematical full-band Eliashberg family with fixed parabolic-band and plasma parameters, one positive mode at Ωⱼ = E_*j³, and finitely many fixed negative modes. The exclusion concerns bounded normal-state solutions with Zₙ ≥ 1. The onset criterion is an eigenvalue equal to one on the branch obtained by iteration starting from Z = 1. The report does not determine an intermediate-temperature crossing in the negative case, a nonlinear paired-state onset, or a transition in a material.",
+  "results": [
+    ["Negative-strength fixed-point exclusion", "t_break(j) = max{T₀, c₁E_*j³}", "No admissible bounded normal-state fixed point at t ≥ t_break(j) for S < 0 and j ≥ 1; consequently k_B T_lin(j) ≤ t_break(j), with no matching lower bound (§2, Eq. 1)."],
+    ["Zero-strength normal branch", "1 ≤ Zₙ ≤ 4.16 for t ≥ 0.100 t_*", "The branch exists and is continuous for S = 0 and sufficiently large j, with t_* = (λD)^(2/3) E_*^(4/3) j⁴ (§3)."],
+    ["Zero-strength linear onset", "0.100 t_* < k_B T_lin(j) ≤ 0.30 t_*", "A finite interval-certified witness and analytic bounds give an eigenvalue-one crossing for sufficiently large j (§3, pp. 2–3)."]
+  ],
+  "replay": "The negative-strength receipt records point-arithmetic threshold checks and finite-grid Ritz samples. The zero-strength R2 receipt records 50-digit outward-rounded checks for finite inequalities used with analytic tail estimates. The separate float64 matrix outputs are diagnostics, not continuum crossing certificates; the negative-strength exclusion is analytic (REPLAY.md).",
+  "review": "The report discloses that AI agents generated the proofs, code, and drafts under Davis Rens’ direction and that separate AI agents reviewed the work. The report has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Recorded evaluations of the analytic exclusion threshold t_break(j), in model energy units, for fixed strengths λ = 1 and ν₁ = 2 (S = −1). These are upper bounds, not observed onsets or continuum crossing estimates.",
+    "source": "negative/replay-receipt.json",
+    "values": [
+      ["j = 1", "17.95362197222069", 17.95362197222069],
+      ["j = 5", "119.69423690709333", 119.69423690709333],
+      ["j = 10", "957.5538952567466", 957.5538952567466],
+      ["j = 20", "7660.431162053973", 7660.431162053973]
+    ]
+  }
+}

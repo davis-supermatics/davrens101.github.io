@@ -1,0 +1,28 @@
+{
+  "theme": "effective",
+  "summary": "How high can the temperature for the first sign of pairing be in a Migdal-Eliashberg model? This preprint collects upper bounds that depend on a moment of the pairing interaction. In the scalar model, it also gives a sharper ceiling at fixed coupling, which can sit well below the strong-coupling limit.",
+  "scope": "The multichannel bounds concern reciprocal models with bounded channel densities of states, a common retarded interaction and a positive reflected normal solution in the stated centered or causal class. The fixed-coupling ceiling is for the scalar isotropic model; the material comparisons use literature transition temperatures and computed ceilings, not predictions of measured transitions. The sharp coupled coefficient and the general crossed-vertex extension remain open.",
+  "results": [
+    ["Centered-class supremum ceiling", "C₃ = √(6811/5000)/(2π) ≈ 0.1857550244", "Non-strict coefficient in k_B T_lin ≤ C₃√ρ, where ρ is the glue moment matrix norm; Table I."],
+    ["Centered-class strict ceiling", "C* = √(341/250)/(2π) ≈ 0.1858777115", "Strict coefficient for an individual centered model, with rational slack 9/6820; Eq. (1), Tables I and II."],
+    ["Causal-class strict ceiling", "C_caus = √(45/32)/(2π) ≈ 0.1887345454", "Strict coefficient for the wider class constrained by the stated Harnack inequalities; Table I."],
+    ["Scalar soft-mode limit", "C∞ ≈ 0.18272624777232952", "Exact scalar limiting coefficient, with certified enclosure in Eq. (23)."],
+    ["Scalar ceiling at coupling λ = 1", "0.1146194547 ≤ C(1) ≤ 0.1146195694", "Rational bracket for the coefficient at fixed coupling; Table III."]
+  ],
+  "replay": "The public supplement uses two programs to check 19 rational brackets for the scalar fixed-coupling ceiling, checks guarded negative controls and reproduces the material table from committed moments. It does not formalize the analytical reduction or reproduce the extraction of the third-party spectra. Earlier constant certificates and cited Lean formalizations live in separate supplements.",
+  "review": "The repository discloses AI-generated proofs, certificates, code and drafts under Davis Rens’s direction and review. Separate AI agents reviewed the cited records. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified upper endpoints of the scalar ceiling coefficient C(λ) at selected fixed couplings. These are model coefficients, not temperatures or measurements.",
+    "source": "replay/C-LAMBDA/clambda_table.csv",
+    "values": [
+      ["λ = 0.5", "0.0557608803", 0.0557608803],
+      ["λ = 1.0", "0.1146195694", 0.1146195694],
+      ["λ = 1.5", "0.1381083275", 0.1381083275],
+      ["λ = 2.0", "0.1497237430", 0.1497237430],
+      ["λ = 3.0", "0.1610716675", 0.1610716675],
+      ["λ = 4.0", "0.1666219257", 0.1666219257],
+      ["λ = 10.0", "0.1763849369", 0.1763849369]
+    ]
+  }
+}

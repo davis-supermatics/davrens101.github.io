@@ -1,0 +1,18 @@
+{
+  "theme": "effective",
+  "summary": "Pair formation in the Yukawa-SYK dot approaches a known temperature at strong coupling, but that alone leaves room for a higher onset at intermediate coupling. The paper rules out such an overshoot in the centered causal large-N model. At equal flavor counts, the highest linear pairing onset stays strictly below about 0.112 times the bare oscillator energy, in temperature energy units, at every finite positive coupling and approaches that value at infinite coupling.",
+  "scope": "The result takes the large-N limit first, includes full phonon polarization and uses the real-coupling singlet channel of the centered causal normal saddle. It bounds the highest linear instability among eligible saddles, not the thermodynamically preferred saddle, a first-order transition, a noncentered or finite-N transition, or a material. The all-coupling extension in flavor is only for the stated interval in the coefficient ratio after spin trace.",
+  "results": [
+    ["Strict equal-flavor ceiling and sharp limit", "kBTlin < τ* = C∞√(3/8) Ω₀; lim(a→∞) kBTlin = τ*", "Ω₀ is the bare oscillator energy, a is the positive coupling variance coefficient, and C∞ comes from the infinite γ = 2 pairing operator. Theorem 1, p. 2."],
+    ["Enclosure of equal-flavor coefficient", "0.1118965174138946 < C∞√(3/8) < 0.1118965174138948", "Dimensionless interval enclosure using the separate γ = 2 certificate and analytic tail estimates. Abstract, p. 1."],
+    ["Closed flavor interval", "kBTlin < C∞√(3/(4r)) Ω₀ for 99/50 ≤ r = b/a ≤ 101/50", "Same hypotheses and finite positive coupling; equality in the infinite-coupling limit at each fixed r. Flavor-interval statement, p. 2."]
+  ],
+  "replay": "The transcript table in replay/README.md records the interval-cover leaf counts for the equal-flavor and closed flavor-interval cases and specifies 17 expected refusals. The driver checks finite rational identities and interval enclosures; the γ = 2 enclosure depends on the stated analytic tail estimates. The Lean files check finite rational lemmas, not the interval program or the infinite-dimensional proof.",
+  "review": "The Zenodo preprint record explicitly states that the work was not peer reviewed. The record and repository disclose AI contributions to proofs, certificates, code, Lean files and manuscript work under Davis Rens' direction and review.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Pairing-category leaf counts in the five documented equal-flavor interval-cover runs, by static-width strip σ. These are counts of proof subdivisions, not pairing temperatures.",
+    "source": "replay/README.md",
+    "values": [["15/32 to 4", "35", 35], ["4 to 16", "163", 163], ["16 to 40", "381", 381], ["40 to 100", "1155", 1155], ["100 to 180", "1592", 1592]]
+  }
+}

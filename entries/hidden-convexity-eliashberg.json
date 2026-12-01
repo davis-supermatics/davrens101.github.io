@@ -1,0 +1,18 @@
+{
+  "theme": "effective",
+  "summary": "In the isotropic Eliashberg model, when is the normal state the lowest-energy state, and is the superconducting state unique when it takes over? The paper shows that rewriting the energy in terms of squared spin components gives a single equilibrium apart from an overall sign. Under the stated temperature assumptions, the superconducting order parameter goes continuously to zero at the onset.",
+  "scope": "The theorem concerns the real planar isotropic Eliashberg functional with μ* = 0. The interaction must be positive and nonincreasing at positive frequency transfers, with a power-law upper bound of exponent γ > 0. The phonon application uses a spectral crossing theorem proved separately. The paper does not cover general repulsive or nonplanar models, classify sign-changing stationary states, give a critical exponent, or report material measurements.",
+  "results": [
+    ["Hidden convexity", "The energy is strictly convex in ρ_n = sin²θ_n after folding the angles into the first quadrant.", "For admissible real planar chains under the interaction hypotheses; Proposition 15, §5."],
+    ["Equilibrium and stability", "The energy minimizer exists and is unique up to a common sign. The normal state is the unique minimizer if its quadratic form is nonnegative, including at marginal stability; otherwise the minimum energy is negative.", "For each fixed interaction in the stated model; Theorems 6 and 7, §3."],
+    ["Positive-gap solution", "An admissible solution with an everywhere-positive gap exists exactly when the normal state is linearly unstable. It is unique and minimizes the energy.", "For the real planar Eliashberg equations under the same interaction assumptions; Theorem 8, §3."],
+    ["Continuous onset", "The minimum energy and minimizing density vary continuously with temperature, the latter in a weighted ℓ¹ norm. The density goes to zero at the stability threshold.", "Pointwise continuous interaction and locally uniform decay in temperature. Applies to the γ-model for γ > 0; Einstein and general finite-second-moment phonon spectra use the separate spectral crossing result. Theorem 9 and Corollary 10, §3."]
+  ],
+  "replay": "The arXiv v1 ancillary archive contains this paper's KayThermo Lean project and the scripts and outputs for its finite-truncation illustrations. The Lean project covers finite-dimensional identities, convexity and related stability results. The infinite-chain existence and temperature-continuity arguments are analytic, and the numerical examples are not certificates. The archive is not a full-chain machine replay (§8.1 and §8.2).",
+  "review": "This is an arXiv preprint. Section 8.3 discloses substantive LLM assistance and adversarial model review, with the author responsible for the final work. These checks are not independent peer review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Positive, decaying interaction", "Convex energy in squared spins", "Unique equilibrium up to sign"],
+    "caption": "Schematic of the minimization argument in the real planar model. The nodes summarize the proof, not numerical or experimental data."
+  }
+}

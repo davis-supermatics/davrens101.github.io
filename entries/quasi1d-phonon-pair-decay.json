@@ -1,0 +1,18 @@
+{
+  "theme": "lattice",
+  "summary": "Can lattice vibrations support long-range electronic pair order in a chain or a narrow cylinder? For spinful electrons coupled to quantum bond phonons, this paper bounds the largest pair-density eigenvalue independently of cylinder length and shows that equilibrium axial stiffness decays as a fixed-width cylinder gets longer. It also gives a Holstein bound of a previously known type.",
+  "scope": "Positive temperature and phonon energy, with periodic axial direction, fixed finite transverse width and no direct electron interactions. The bounds are uniform in the electron number and phonon energy. The helicity result extends to diverging axial aspect ratio, not to a square-lattice BKT transition. Zero threshold here means no positive-temperature order; it does not characterize the ground state or a dynamical Drude weight.",
+  "results": [
+    ["Electronic pair-density norm", "‖Γ‖ ≤ 8W²[(1 + e^(−a/2))/(1 − e^(−a/2))]²", "At fixed width W, a = min{1, 1/(8βWE)}; E = t + 2U for bond SSH and t for Holstein. The bound does not grow with length L; Theorem 1."],
+    ["Axial equilibrium stiffness", "|ρ_x| ≤ τ(L/W)δ(1 + δ)/(1 − δ)³", "τ = k_B T, δ = e^(−aL/2) ≤ 1/9. Stiffness tends to zero when L/W → ∞ at fixed t, U and temperature; Theorem 1."],
+    ["Decay of local charge correlations", "exp(−a|q|r/2)", "Upper-bound rate for correlations of fixed-support fields with opposite nonzero charge of magnitude |q| and column separation r; Theorem 1."],
+    ["No positive-temperature electronic pair order", "No extensive Yang eigenvalue", "Chains and fixed-width ladders as L → ∞, for every Ω > 0; Theorem 1. Does not assert ground-state order."]
+  ],
+  "replay": "Two Python scripts check finite arithmetic for the pressure, axial transport and winding bounds, heat-trace normalization and flux obstruction. They include 10 cylinder and 9 pressure alterations the scripts are designed to reject. The Lean files cover finite lemmas, not the functional-analytic or thermodynamic proof.",
+  "review": "Zenodo labels the preprint as not peer reviewed. The repository discloses AI-generated proofs, checks, code and manuscript drafts under Davis Rens' direction and review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Length grows at fixed width", "Bound pair density and flux response", "No positive-temperature pair order"],
+    "caption": "The fixed-width conclusion as cylinder length increases. It does not apply to a square lattice."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "theme": "lattice",
+  "summary": "Does a bound on electron-pair correlations still hold when each site can vibrate in several independent ways? This paper proves that, for a square-lattice Holstein-Hubbard model, correlations between on-site pairs decay exponentially in a stated regime, with constants that do not depend on the number of vibration modes or their positive frequencies. The same bound applies to certain nonlocal forces, but two examples show why the proof's factorization can fail for general nonlocal forces.",
+  "scope": "Spinful electrons on square tori of side M ≥ 4, with nearest-neighbor hopping and finitely many independent, positive-frequency optical modes at each site. The finite-volume bound is grand canonical and uniform in chemical potential. The canonical conclusion is for translation-invariant thermodynamic limits at densities 0 < ρ < 2, not finite-volume canonical states. The nonlocal extension assumes exact Gram orthogonality within each frequency group. Zero frequency and arbitrary pair observables are not covered.",
+  "results": [
+    ["Effective attraction and sufficient regime", "U_eff = Σᵣ Fᵣ²/Kᵣ − U_c > 0; βt²/U_eff ≤ 2⁻²⁷", "Fᵣ and Kᵣ are the mode coupling and spring constant, U_c is on-site repulsion, t is hopping, and β is inverse temperature (§1, Theorem 1)."],
+    ["Pair correlation at distinct sites", "|⟨Δₓ†Δᵧ⟩| ≤ (240/59)(5/64)^d", "d is graph distance. The absolute pair-matrix row sum is at most 512579/205379 (§1, Theorem 1)."],
+    ["Pair-order temperature ceiling", "k_B T_pair ≤ 2²⁷ t²/U_eff = 2²⁶ t²/G", "G = U_eff/2. This bounds the onset of nonexponential on-site pair correlations; it does not establish a transition (§1, Theorem 1)."],
+    ["When the nonlocal reduction works", "For each equal-frequency group, the force Gram matrix equals u_g times the identity", "u_g ≥ 0, and the sum over groups must exceed U_c. Cancellation only in the total static Gram matrix can leave a nonzero time-dependent coupling (§3, Theorem 2 and following example)."]
+  ],
+  "replay": "The public replay uses exact rational arithmetic and outward-rounded intervals to check finite force-kernel examples, failures of factorization, and constants used in the bounds. The committed transcript reports that the base checks passed and all 20 guarded alterations were rejected. The replay does not formalize the full oscillator trace identity, the infinite-volume expansion, or canonical pressure transfer (replay/README.md and replay/ADIABATIC/EXTHOL/RESULT.md).",
+  "review": "The paper discloses that AI agents generated the proofs, code, and drafts under Davis Rens’ direction and that separate AI agents performed independent reviews. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Two upper bounds on the site sums in the proof, one for hopping alone and one with the added pair source used to transfer the result. Both are below the cutoff of 1. These are proof constants, not measured correlations.",
+    "source": "replay/ADIABATIC/EXTHOL/RESULT.md",
+    "values": [
+      ["Hopping expansion", "75/236", 0.3177966101694915],
+      ["Expansion with a pair source", "675/844", 0.7997630331753555]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "theme": "barriers",
+  "summary": "Can a normal state resist every small pairing disturbance and still lose to a distant configuration? In a frequency-indexed spin model with a finite Coulomb penalty, the two stability tests agree when the two halves of the chain obey the mirror relation. Without that restriction, the report certifies a lower-energy configuration even though the normal state is locally stable.",
+  "scope": "The results concern unit spins with finite weighted defects, an Einstein kernel and a transverse penalty with the cutoff on both frequency indices. Temperatures are in the report’s units, with Ω = k_B = 1. The counterexample fixes the index window, uses an extreme pseudopotential and reverses some longitudinal spin components. It does not demonstrate a causal pairing state, a physical first-order transition or a material property.",
+  "results": [
+    ["Mirror-sector stability", "Qᵤ ≥ 0 ⇔ unique global normal minimizer", "Exact mirror relation η = ξ; includes semidefinite cases (Theorem 3)."],
+    ["Certified coincidence ranges", "20 fixed-index cells; 16 fixed-frequency cells", "Each cell gives a sufficient interval 0 ≤ μ* ≤ u₁ for equality of the last linear and global instability temperatures, not an optimal endpoint (Sections 5.2–5.3; Tables 2–3)."],
+    ["Local stability despite lower-energy competitors", "T ≥ 1/40", "At λ = 8, N_c = 5 and μ* = 20 the normal Hessian is strictly positive throughout this range; the report exhibits negative-energy witnesses within it (Section 5.4)."],
+    ["Last global-stability boundary", "1/37 < T* ≤ 4/13", "At the same model parameters, a separated nonnormal minimizer coexists with the normal state at T* (Theorem 7; Section 5.4)."]
+  ],
+  "replay": "The public supplement regenerates interval certificates for the parameter grid and the unrestricted example, with explicit infinite-tail bounds. Its separate verifier specifies 87 checks, including 21 negative controls on inputs or claims. Lean covers selected finite-block and conditional results, not weighted-domain closure, compactness or coexistence.",
+  "review": "Davis Rens reviewed the manuscript and arguments. AI agents generated proofs, certificates, code, Lean sources and drafts, and performed the independent validation. The report has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Certified sufficient upper limits u₁ on μ* for which the two instability temperatures agree, with the fixed index window N_c = 5. These four values are not optimal endpoints or a fitted curve.",
+    "source": "certificates/certify_threshold.json",
+    "values": [["λ = 1", "11/20", 0.55], ["λ = 2", "11/20", 0.55], ["λ = 4", "7/10", 0.7], ["λ = 8", "17/20", 0.85]]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "theme": "effective",
+  "summary": "Does the usual ceiling for phonon-driven pairing survive when the number of available electronic states varies with energy? In scalar Migdal-Eliashberg theory, the paper proves that the same sharp coefficient applies even to asymmetric bands, if the normal-state equations are solved self-consistently. The bound uses the highest density of states, not the value at the Fermi level, and limits the onset of linear pairing rather than the temperature at which a material becomes superconducting.",
+  "scope": "The sharp result is for positive reflected normal branches satisfying both the imaginary and relative real equations, with a bounded, nonzero density of states and the same energy-independent isotropic phonon interaction in the normal and pairing equations. It also holds for bounded positive semidefinite pairing-only repulsion with matching vertex factors on the same normal branch. No claim is made about an exact many-body transition, a measured Tc, or general repulsion acting in the normal equation.",
+  "results": [
+    ["Sharp linear pairing ceiling", "kBTlin < C∞√(NmaxJ), C∞ ≃ 0.18272625", "Nmax is the essential maximum of the density of states, J is the DOS-normalized phonon moment, and genuinely asymmetric finite bands can approach the coefficient without attaining it (Theorem 3 and §V)."],
+    ["Prescribed normal shifts", "kBTlin < √(NmaxJ)/(π√2)", "Without the relative real normal equation. The larger coefficient is sharp only in the relaxation that allows independent weights at each frequency (Theorem 2 and §V)."],
+    ["Necessary phonon scale at 300 K", "√(NmaxJ) > kB(300 K)/C∞ ≃ 141.48 meV", "If the linear onset reaches 300 K on an eligible self-consistent branch. This is a necessary model condition, not a prediction of room-temperature superconductivity (§VI)."],
+    ["Failure with screening in the normal mass", "τlin ≥ 1, C∞√(AMp) < 0.065", "Model counterexample in fixed energy units, with causal screened repulsion included in the normal equation. The comparison uses the phonon moment alone; the paper separately bounds the onset using the total moment (§V, pp. 8–9)."]
+  ],
+  "replay": "The public Python scripts check rational inequalities with analytic bounds on the infinite frequency tails and replay the transfer-cutoff and screened-repulsion counterexamples, including deliberately altered inputs. The separate Monte Carlo conversion script checks numerical conventions, not rigorous error bounds. Lean checks finite algebraic steps, not the infinite sums, density-of-states analysis, sharpness construction, or the full theorem.",
+  "review": "The Zenodo record says the preprint was not peer reviewed. The repository discloses AI-assisted proofs, certificates, code, Lean sources, and drafting under Davis Rens's direction and review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Bounded electronic density of states", "Solve both normal-state equations", "Sharp ceiling on linear pairing onset"],
+    "caption": "Schematic of the self-consistent scalar model. It does not show a measured transition temperature or a material prediction."
+  }
+}

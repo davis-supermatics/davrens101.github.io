@@ -1,0 +1,20 @@
+{
+  "theme": "barriers",
+  "summary": "Does the phonon frequency set an upper temperature scale for long-distance pair correlations in the spinful Holstein model? The paper tests five ways to prove such a ceiling and shows where they stop. For example, the phonon suppression along a synchronized pair transfer can reduce to a single endpoint factor rather than accumulating at each hop. The ceiling itself remains open.",
+  "scope": "The proposed ceiling concerns exponential spatial decay of pair correlations, uniformly in volume and chemical potential. The results rule out specific estimates or establish bounds in restricted settings; they neither prove nor disprove the proposed ceiling, a critical-temperature bound, a phase transition or superconductivity in a material.",
+  "results": [
+    ["Additive barrier for charged histories", "3/22; 3/19 for half-width transitions", "Constants for the multi-transition bound under the separation and width hypotheses of Section 2."],
+    ["Fermion signs on a plaquette", "16 of 160", "Four-hop neutral loops with negative sign in the enumerated 2 × 2 plaquette example (Section 2)."],
+    ["Synchronized-transfer obstruction", "exp[−2X coth(βΩ/2)]", "For an open walk with all transfers at the same time and X = U/Ω, the phonon weight is an endpoint factor independent of walk length (Section 3)."],
+    ["What would close the endpoint argument", "A spatially weighted exponential moment", "Unweighted summability is insufficient; the stronger uniform estimate would imply the ceiling but is not proved (Section 5)."],
+    ["Neutral-loop expansion", "Exterior control outside an Ω⁻¹ collar", "The expansion is uniform under the small-hopping hypotheses; interior screening and four-hop virtual pair-return channels are left unresolved (Section 6)."]
+  ],
+  "replay": "Five public scripts reproduce finite rational and interval calculations, matrix checks, small-system diagonalizations and selected Monte Carlo comparisons, with deliberate-change checks. They establish neither the analytic steps nor the uniform thermodynamic estimates left open in the manuscript.",
+  "review": "The preprint has not been peer reviewed. The repository discloses AI assistance in drafting, calculation and checking under Davis Rens’s direction and review, and reports that separate AI systems reviewed the arguments and replay scripts and prompted corrections.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Fermionic signs of the 160 closed four-hop neutral loops enumerated on one checkerboard 2 × 2 plaquette. These are finite counts, not a thermodynamic estimate.",
+    "source": "replay/README.md",
+    "values": [["Negative sign", "16", 16], ["Positive sign", "144", 144]]
+  }
+}

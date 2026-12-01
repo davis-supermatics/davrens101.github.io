@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "Can slowly moving lattice vibrations sustain electronic pair order? For two square-lattice models in which the electrons interact only through the lattice, this paper rules out pair order and equilibrium stiffness at positive temperature in the static limit. It also gives a temperature above which local electronic pair correlations decay exponentially when the lattice vibrations are slow but still quantum.",
+  "scope": "Spinful nearest-neighbor Holstein and bond SSH models, with independent harmonic phonons and no direct electron interaction; hopping t and coupling scale U are held fixed as the phonon energy Ω goes to zero. At positive Ω the result concerns fixed local electronic fields, including in periodic fixed-density limits at interior filling. It neither bounds the full pair matrix or helicity at positive Ω nor covers phonon-dressed order or zero temperature.",
+  "results": [
+    ["Static electronic pair density matrix", "0 ≤ Γ ≤ I", "At Ω = 0 in the annealed static ensemble; no extensive pair eigenvalue at positive temperature. Theorem 1."],
+    ["Static equilibrium stiffness", "Vanishes in the thermodynamic limit", "At Ω = 0 as the square grows, at fixed interior canonical density or finite grand-canonical chemical potential. Theorem 1."],
+    ["Sufficient temperature for exponential decay", "τ⁴ ≥ L_* U Ω²(E + τ)", "τ = k_B T > 0; (E, L_*) = (t, 2²⁶) for Holstein and (t + U, 2⁴⁰) for bond SSH. Theorem 2, Eq. (1)."],
+    ["Upper bound on electronic pair-order temperature", "k_B T_pair ≤ τ_*", "τ_* is the positive root of the decay threshold and scales as √Ω at fixed t, U > 0. Theorem 2, Eq. (2)."],
+    ["Limited comparison with a bare benchmark", "τ_* < tY", "In a strict parameter strip exceptionally close to, but not at, van Hove filling; not a linear-in-Ω theorem at fixed regular filling. §5.1."]
+  ],
+  "replay": "The standard-library scripts check finite spectral, decay-threshold, stiffness and witness arithmetic, with 25 altered cases the suite is designed to reject. Lean covers finite lemmas only. These checks do not formalize the analytic expansion, thermodynamic limit or ensemble transfer. Optional external proxy data are not part of the exact replay.",
+  "review": "Zenodo labels the preprint as not peer reviewed and discloses AI-generated proofs, certificates, code, Lean sources and manuscript work under Davis Rens' direction and review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Slow quantum phonons", "Bound local pair correlations", "Exponential decay above threshold"],
+    "caption": "How the positive-temperature bound rules out algebraic correlations of fixed local electronic pair fields in its stated range."
+  }
+}

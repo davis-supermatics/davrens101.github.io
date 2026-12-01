@@ -1,0 +1,22 @@
+{
+  "theme": "lattice",
+  "summary": "At what temperatures must electron-pair correlations fade with distance in the Holstein lattice model? The preprint proves exponential decay above an explicit threshold proportional to the square of the hopping strength divided by the on-site attraction. It gives a threshold in every dimension from two upward without requiring the hopping to be small relative to the attraction.",
+  "scope": "Spinful Holstein model with nearest-neighbor hopping and on-site electron-phonon coupling only, on periodic hypercubic lattices of side M ≥ 4 in dimension d ≥ 2. The equal-time on-site pair-correlation bound is uniform in side length, chemical potential and positive phonon frequency. The same constants apply to the specified translation-invariant canonical limits, not finite-volume canonical states. The result does not locate or establish a superconducting transition or cover exactly zero phonon frequency.",
+  "results": [
+    ["Pair-clustering threshold", "k_B T_pair(d) ≤ 442368 d²(d+1)² t²/U", "U = F²/K; Theorem 1, Eq. (8)."],
+    ["Exponential decay with distance", "A(d) q(d)^r; q(d) = 5(2d−1)/(24(d+1)) < 5/12", "Upper bound at distinct sites a lattice distance r apart when k_B T ≥ C(d)t²/U; Theorem 1, Eqs. (4) to (6)."],
+    ["Two-dimensional coefficient", "C(2) = 15 925 248 < 2²⁷", "Square lattice; Theorem 1 and Table I."],
+    ["Three-dimensional coefficient", "C(3) = 63 700 992 < 2²⁶", "Cubic lattice; Eq. (9) and Table I."]
+  ],
+  "replay": "The public replay checks exact arithmetic and symbolic identities, including finite bond inequalities, connected-support counts, convergence budgets and the theorem constants. A separate mode requires 15 altered claims to fail. The replay does not formalize the many-body cluster-expansion proof.",
+  "review": "The repository discloses AI-generated proofs, certificates, code and drafts under Davis Rens’s direction and review. Separate AI agents reviewed the cited records. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Exact replay coefficients multiplying t²/U in the pair-clustering threshold for two and three dimensions. These are bounds, not measured temperatures.",
+    "source": "README.md",
+    "values": [
+      ["d = 2", "15925248", 15925248],
+      ["d = 3", "63700992", 63700992]
+    ]
+  }
+}

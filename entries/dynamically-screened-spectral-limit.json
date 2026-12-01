@@ -1,0 +1,18 @@
+{
+  "theme": "effective",
+  "summary": "Can freely varying the plasma energy change the leading scale of pairing as the Fermi momentum shrinks? In this model, the linear pairing onset grows like D², where D is proportional to the inverse Fermi momentum. Dividing the onset energy by D² gives the same limit for every allowed plasma-energy path, and an exact rational certificate brackets that limit.",
+  "scope": "A full-band continuum equation with dynamic Coulomb screening, both Coulomb frequency terms retained, fixed phonon parameters, and a bounded gap on the normal-state branch obtained by starting from the free widths. The plasma energy varies independently of the screening wave number. This is not a physical jellium trajectory, a material prediction, or a measured superconducting transition. The operator convergence in Theorem 6 concerns a frequency compression, not the full signed operator.",
+  "results": [
+    ["Plasma-uniform onset law", "lim D→∞ sup 0<P<∞ |tₗᵢₙ(D,P)/D² − s*| = 0", "At fixed background dielectric constant with kF = √2/D; even P/D² may grow without bound or oscillate (Theorem 3)."],
+    ["Exact enclosure of the leading coefficient", "131117/2500000 < s* < 131119/2500000", "s* is the unique zero of the largest eigenvalue of the limiting self-adjoint operator. The interval has width 1/1250000 (Lemma 1 and Theorem 1)."],
+    ["Finite-band-parameter ceiling", "tₗᵢₙ(D) ≤ max{P, Cfix D²}", "For D ≥ 1 and finite P > 0, with Cfix independent of D and P (Theorem 2)."],
+    ["Fixed-ratio operator limit", "P(D) = λD², λ > 0", "The rescaled frequency compression converges in norm-resolvent sense to Kₛ, independently of λ; the paper separately proves convergence of the rescaled largest eigenvalue of the full signed operator (Theorem 6)."]
+  ],
+  "replay": "The public Python script replay/replay.py uses exact fractions to check finite inequalities from two witness vectors, including a positive lower-endpoint trial and upper-endpoint bounds. The paper proves the infinite-tail estimates, the operator comparison, and the onset law; the script does not replay those arguments or use an external dataset.",
+  "review": "The preprint and repository disclose that AI agents generated the proofs, code, and drafts under Davis Rens's direction, and that separate AI agents reviewed the work. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Lower Fermi momentum", "Rescale the onset energy by D²", "Same limiting coefficient for every plasma path"],
+    "caption": "Schematic of the large-D theorem in the specified model. It does not show finite-D onset data or a physical density trajectory."
+  }
+}

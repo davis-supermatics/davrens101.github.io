@@ -1,0 +1,18 @@
+{
+  "theme": "lattice",
+  "summary": "Can on-site electron pairs remain ordered at positive temperature even when it costs energy to put two electrons on the same site? The paper proves that they can in a lattice model where pairs are explicitly allowed to hop together. The pair field alternates sign from site to site, and its long-range order persists at exact half filling under the stated limits on repulsion, temperature, and single-electron hopping.",
+  "scope": "The theorem applies to sufficiently large even tori in d ≥ 3 with pair hopping g > 0, weak repulsive on-site and nearest-neighbor density terms, and signed anisotropic single-electron hopping in the prescribed π-flux pattern. It covers the exact half-filled canonical ensemble and the centered grand-canonical ensemble, with chemical-potential compensation if bare density interactions are used in the latter. It proves pair order, not stiffness, transport, or superconductivity in the ordinary repulsive Hubbard model.",
+  "results": [
+    ["Squared staggered order parameter", "m²Λ ≥ 3/1000", "Both ensembles, for L ≥ L₀(d), 0 ≤ v/g ≤ 10⁻⁴, 0 ≤ λ/(dg) ≤ 10⁻⁴, k/g ≤ 10⁻⁴, and βdg ≥ 10⁴ (Theorem 1, Eqs. 2–3)."],
+    ["Pair-density matrix order", "lim inf λmax(M)/N ≥ 3/2000", "Same conditions, with Mxy = ⟨P*x Py⟩; the largest eigenvalue grows at least proportionally to the number of sites (§2, following Theorem 1)."],
+    ["Lattice integral bound", "I²d < 0.489", "For d ≥ 3, by an exact check of cubic random-walk counts and an analytic tail estimate (Appendix A)."],
+    ["Limits of the reflection argument", "Unphased hopping or an uncompensated charge shift can break the proof", "In the stated spatial reflection, not a finding that either change destroys order (§6, Propositions 4–5)."]
+  ],
+  "replay": "The public supplement checks two formulas for the lattice return counts and the finite rational sum used in the integral bound. A separate NumPy replay tests finite fermion matrices on a ring and a plaquette. Lean checks selected finite identities and the final rational inequality, not the reflection-positivity or infrared-bound proof; the finite diagnostics alone do not establish long-range order.",
+  "review": "The Zenodo record says the preprint was not peer reviewed. The repository discloses AI-assisted proofs, certificates, code, Lean sources, and drafting under Davis Rens's direction and review.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Cold, half-filled pair-hopping lattice", "Bound fluctuations away from the staggered mode", "Nonzero long-range pair order"],
+    "caption": "Schematic of the proof for the prescribed lattice model. It shows no measured correlations or temperature curve."
+  }
+}

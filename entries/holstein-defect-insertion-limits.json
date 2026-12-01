@@ -1,0 +1,18 @@
+{
+  "theme": "barriers",
+  "summary": "If rare local defects are strongly suppressed, does that show that electron pairs stop correlating over long distances? In a slow-vibration Holstein model, this paper proves an exponential bound on a restricted thermal average that counts specified defects and uses a centered weight for the vibrations. It also explains why that estimate does not establish decay of pair correlations in the full thermal state or settle whether the pair-order temperature is bounded by a constant times the phonon frequency.",
+  "scope": "Spinful Holstein model on finite periodic square lattices, with bounded electronic insertions and deterministic defect and weight supports. The theorem is uniform in volume, chemical potential and insertion times under its stated hopping, coupling, temperature and support conditions. It is not a clustering theorem or a claim that pairing cannot occur.",
+  "results": [
+    ["Centered defect insertion", "|A_{B,B′}(O)| ≤ K_O exp(−λ|B|/48)", "K_O is the product of insertion norms. For nonempty B with |B ∪ B′| ≤ 7|B|, 0 < g ≤ U/4, 0 ≤ t ≤ g/64, λ = βU ≥ 64, and 0 < (βΩ)² ≤ 1/252 (Theorem 1, §3)."],
+    ["Temperature window for the estimate", "6√7 Ω ≤ k_B T ≤ U/64", "Ω is the phonon frequency in energy units. The window is nonempty exactly when Ω ≤ U/(384√7); it is not a pair-order temperature bound (§6)."],
+    ["Uncentered weight obstruction", "No prefactor-free bound of the form exp(C λ a²)", "In the zero-hopping atom, the uncentered positive envelope violates this bound for sufficiently small positive a = βΩ at fixed λ (§4, Proposition 1)."],
+    ["Example outside the support restriction", "k_* = 12; (2k_* + 1)² = 625 sites", "At λ = 64, a² = 1/252, g = U/4, and t = g/64, the proposed buffer around one defect exceeds the allowed 7 sites (§5)." ]
+  ],
+  "replay": "The public dispatcher replay/replay.py calls three scripts that check finite rational calculations, including Gaussian moment bounds, the atomic obstruction, hopping-cut and buffer constants, and a conditional convergence criterion. Mutant mode checks rejection of deliberately altered calculations. The replay does not formalize the analytic arguments or establish decay in the full thermal state (README.md and replay/).", 
+  "review": "The paper discloses that AI agents generated the proofs, code, and drafts under Davis Rens’ direction and that separate AI agents performed independent reviews. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Restrict to a specified defect set and center the vibration weight", "Bound the restricted thermal average", "Full-state correlation decay requires a separate argument"],
+    "caption": "Schematic distinguishing the estimate proved in the paper from the correlation bound it does not supply."
+  }
+}

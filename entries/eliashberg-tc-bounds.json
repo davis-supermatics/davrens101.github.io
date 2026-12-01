@@ -1,0 +1,19 @@
+{
+  "theme": "effective",
+  "summary": "At what temperature does pairing first become possible in the isotropic phonon Eliashberg model? Without Coulomb repulsion, the paper proves that the linearized equations have one onset temperature and gives a sharp upper bound set by the pairing strength and the phonon spectrum's second moment. At fixed strength and second moment, concentrating the spectrum at a single frequency gives the highest onset temperature in the model.",
+  "scope": "This is a result for the linearized isotropic phonon Eliashberg equations with positive coupling and a normalized spectrum of positive frequencies with finite second moment. The main results assume μ* = 0. The spectral threshold is identified with normal-state instability for spectra in the Kiessling, Altshuler and Yuzbashyan admissible class. The upper bounds also apply with the symmetric Coulomb cutoff or a positive-semidefinite repulsion specified in Corollary 9, but uniqueness and spectral optimality are not established there. The paper does not establish nonlinear equilibrium, cover anisotropic or multiband pairing, or predict a measured material T_c.",
+  "results": [
+    ["Unique linear threshold", "Exactly one positive T_c solves λk(P,T_c) = 1.", "For every λ > 0 and normalized phonon spectrum P with finite second moment at μ* = 0; Theorem 4."],
+    ["Sharp upper ceiling", "T_c < [√g/(2π)]√(λ⟨ω²⟩), with √g/(2π) ≈ 0.1827262477.", "In units ℏ = k_B = 1, g is the largest eigenvalue of the γ = 2 operator. The inequality is strict at every finite coupling and the Einstein spectrum approaches the ceiling as λ tends to infinity; Theorem 5."],
+    ["Optimal spectrum", "The single spectral line at Ω = √⟨ω²⟩ uniquely maximizes T_c.", "Fixed λ > 0 and fixed second moment at μ* = 0; Theorem 6."],
+    ["Moment bounds", "T_c ≤ (2H_n M_n)^(1/(n+1))/(2π) for 0 ≤ n ≤ 1, with H_n defined by an Einstein spectral supremum.", "M_n is the nth moment of α²F. For each fixed M_n the bound is sharp over Einstein spectra when λ is free; Theorem 8."],
+    ["Finite-dimensional conjecture", "On the cone of nonzero, nonnegative, nonincreasing vectors, constant vectors are the only minimizers of the stated Rayleigh quotient.", "Positive, strictly decreasing kernel and finite truncation; Theorem 10, KAY Part II Conjecture 3."]
+  ],
+  "replay": "The accompanying Zenodo v1.0.0 deposit (10.5281/zenodo.24270482) includes the Lean project, an Arb ball-arithmetic certificate and a separate exact-rational verification with receipts. Lean covers the finite-dimensional core, including KAY Part II Conjecture 3. The Einstein inequality combines certified finite computations with analytic estimates; the infinite-dimensional passage and conversion to T_c are not a complete machine replay (§7 and Appendix A).",
+  "review": "This is an arXiv preprint. Section 7.3 discloses author checking, LLM assistance and adversarial model audits. These are not independent peer review. Section 1.4 credits an earlier overlapping preprint by Kondratev.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Finite second moment", "Compare pairing kernels", "Sharp linear onset ceiling"],
+    "caption": "Schematic of the proof strategy at zero Coulomb pseudopotential. It is not a plot of data or a prediction for a material."
+  }
+}

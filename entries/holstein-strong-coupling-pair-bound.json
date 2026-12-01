@@ -1,0 +1,20 @@
+{
+  "theme": "lattice",
+  "summary": "How warm can a square-lattice model be before correlations between on-site electron pairs must die out with distance? For the original Holstein model, the paper proves exponential decay above a bound that scales with hopping squared divided by the phonon-mediated attraction. The bound holds at every positive phonon frequency without assuming a separate upper limit on the hopping-to-attraction ratio.",
+  "scope": "Original spinful Holstein Hamiltonian on periodic square tori of side at least four, with no direct electron-electron term. The finite-volume result is grand canonical for any real common chemical potential. Canonical transfer holds only in the thermodynamic limit, at interior total filling or in balanced spin sectors. No bond-SSH, zero-frequency, imbalanced canonical, or general pair-matrix order result is claimed.",
+  "results": [
+    ["Condition for decay", "βt²/U ≤ 2⁻²⁷", "U = F²/K is the phonon-mediated attraction, t is bare hopping, and β = 1/(k_B T) (Theorem 1, Eq. 2, p. 2)."],
+    ["Correlation at distinct sites", "|⟨Δₓ†Δᵧ⟩| ≤ (240/59)(5/64)^d", "d is graph distance; Δ is the on-site electron-pair field. Uniform in volume, common chemical potential, and phonon frequency Ω > 0 (Theorem 1, Eq. 3, p. 2)."],
+    ["Pair-order temperature ceiling", "k_B T_pair ≤ 2²⁷t²/U", "An upper bound for order defined by failure of exponential decay, not a prediction that order occurs (Corollary 1, p. 2)."],
+    ["Canonical thermodynamic limits", "Same distance bound for n ∈ (0, 2)", "Holds at interior total density and when the separately fixed spin densities tend to the same value in (0, 1) (Corollary 2, p. 2)."],
+    ["Where the bound improves on bare hopping", "t/U < 2⁻¹⁷", "The two bounds agree at 2⁻¹⁷. At sufficiently low phonon frequency the earlier adiabatic bound is sharper (§7, p. 10)."]
+  ],
+  "replay": "The public replay checks finite rational and outward-rounded interval witnesses for the sixteen-state bond calculation, square completion, and cluster constants. The recorded mutant run rejects all 27 altered cases. It does not formalize the oscillator trace identity, infinite-volume cluster expansion, or canonical pressure argument (replay/replay.py and replay/stage7r/RESULT.md).",
+  "review": "The paper discloses independent proof reviews by separate AI agents and AI-generated proofs, certificates, code, and drafts under Davis Rens’ direction and review. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Two upper bounds on k_B T_pair/U at t/U = 2⁻¹⁹. These are theorem thresholds, not measured transition temperatures.",
+    "source": "replay/stage7r/RESULT.md",
+    "values": [["Strong-coupling bound", "1/2048", 0.00048828125], ["Bare-hopping bound", "1/512", 0.001953125]]
+  }
+}
