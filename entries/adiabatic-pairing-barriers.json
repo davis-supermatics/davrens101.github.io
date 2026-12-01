@@ -1,0 +1,19 @@
+{
+  "theme": "barriers",
+  "summary": "Can a bound on electronic pairing in the Holstein model improve from a two-thirds power of phonon frequency to a linear one? The paper proves that pair correlations decay at a linear temperature scale when every static site field is separated from the Fermi level. It also constructs a four-site history where a determinant vanishes, showing why a particular method based on discarding large fluctuations cannot reach that scale.",
+  "scope": "The clustering theorem is conditional, for specified opposite-charge electronic observables in the spinful square-lattice Holstein model. The cutoff obstruction requires uniform retained-site control over static references and excluded-site weights from the free dynamic law. Neither result proves or disproves a linear-frequency ceiling for the full Gibbs state.",
+  "results": [
+    ["Conditional exponential decay", "e⁻ᵈ⁄²", "Every static site must be g-gapped from the Fermi level, t ≤ g/64 and 2¹⁰√(U/g) Ω ≤ τ ≤ g; Theorem 3.1."],
+    ["Determinant-zero witness", "β‖v‖∞ < 5 at βt = 40, 100, 1000", "Six equal time intervals on an isolated four-site star, with mean-zero Holstein site fields; Theorem 4.2 and Corollary 4.3."],
+    ["Limit of the specified cutoff method", "τ³ ≳ UΩ²/(12κ²), with κ < 5", "For a fixed fluctuation cutoff and free-law excluded-site weights, this cannot reach τ = CΩ at fixed U as Ω tends to zero; Corollary 4.7."],
+    ["Static diagonal twist", "(2ρ + 1)⁻ᶿ, θ = [2 − cosh(1)]/[8 max(βt, 1/4)]", "ρ is the separation on a square torus of side at least 2ρ + 2. The decay bound is a power law and independent of phonon frequency; Theorem 5.1 and Lemma 5.2."],
+    ["Atomic static-field marginal", "Not log-concave for βU > 2", "At zero hopping and μ = −U; persists for sufficiently small hopping at each fixed finite volume, not necessarily uniformly in volume; Lemma 5.4."]
+  ],
+  "replay": "The public supplement runs two pinned checkers for finite calculations, including interval checks of the determinant endpoint signs. It guards against 36 deliberately corrupted inputs. It does not establish the analytic clustering argument, control the Gibbs weight of sites near the Fermi level, or prove a full-Gibbs-state pairing ceiling.",
+  "review": "The repository reports an independent review and two delta reviews. The paper discloses AI-generated proofs, code and drafts under Davis Rens' direction and review by separate AI agents. It has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Every static site is separated from the Fermi level", "A conditioned expansion controls dynamic histories", "Exponential decay in the conditioned state only"],
+    "caption": "Schematic of the conditional clustering theorem, not a measurement or an estimate of how often the gap condition holds."
+  }
+}

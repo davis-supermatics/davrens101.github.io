@@ -1,0 +1,19 @@
+{
+  "theme": "barriers",
+  "summary": "Can slow phonons lower the temperature ceiling for electron pairing in the two-dimensional Holstein model? The paper proves an exponentially smaller ceiling in an effective model that keeps only empty or doubly occupied sites and low phonon occupations. A two-site calculation and an atomic-limit bound show why the same argument does not establish that ceiling for the full thermal state.",
+  "scope": "The decay theorem is for a first-order Schrieffer-Wolff effective Hamiltonian on a square torus of side L ≥ 4 with t/U ≤ 2⁻¹⁴ and U/Ω ≥ 1. It excludes singly occupied sites and caps on-site phonon occupation at ⌊U/(64Ω)⌋. Both pair fields are evaluated in this projected state. The obstruction bounds are separately for a two-site bond and the uncoupled atomic thermal state, not for the interacting lattice.",
+  "results": [
+    ["Projected pairing ceiling", "k_B T_pair^cold ≤ 2²⁶(t²/U)e^(−7U/(8Ω))", "Theorem 1 and Corollary 1.1, Eqs. (16)–(20), p. 5; the bound gives summable pair correlations in the projected state."],
+    ["Original pair field in the projected state", "|⟨Δ̃†ₓΔ̃ᵧ⟩_cold| ≤ 4(d + 1)^(−ξ_cold)", "Corollary 1.1, Eq. (20), p. 5; the transformed electronic field has the same decay exponent as the polaron pair field."],
+    ["Microscopic two-site twist cost", "Free-energy gain ≥ (1/400)(t²/U)sinh²(δ/2)", "Proposition 2, Eq. (47), p. 13; two electrons in the S_z = 0 sector, μ = 0, βU ≥ 4, 0 < t/U ≤ 1/16, any Ω > 0 and 1 ≤ cosh(δ/2) ≤ 2."],
+    ["Atomic cold-sector weight", "≤ (1 − e^(−βΩ(M+1)))^|Λ|", "Proposition 3, Eq. (60), p. 17; in the atomic model this weight vanishes in the thermodynamic limit at fixed positive temperature."]
+  ],
+  "replay": "The public supplement (10.5281/zenodo.24415835) checks finite bond identities, interval displacement bounds, series sums and constants for the two-site inequalities. Its documentation reports rejection of 16 deliberately altered cases and separately reports optional two-site diagonalization. It does not formalize the analytic operator proof or remove the projection.",
+  "review": "The repository discloses AI-assisted proof, code and drafting under Davis Rens's direction, with independent reviews by separate AI agents. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "chart",
+    "caption": "Two reported endpoints of the numerical Boltzmann-averaged parity splitting for one finite two-site model at fixed t = 0.5, U = 20 and Ω = 1. These are not lattice pairing temperatures.",
+    "source": "replay/README.md",
+    "values": [["k_B T/Ω = 0.5", "1.402e-10", 1.402e-10], ["k_B T/Ω = 8", "2.018e-2", 2.018e-2]]
+  }
+}

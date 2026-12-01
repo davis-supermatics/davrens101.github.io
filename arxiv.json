@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "eliashberg-tc-bounds",
+    "title": "Sharp bounds on the Eliashberg critical temperature: a comparison principle, convexity in the spectrum, and the Kiessling-Altshuler-Yuzbashyan conjectures",
+    "doi": "10.48550/arXiv.2611.20496",
+    "date": "2026-11-16",
+    "original_pdf": "https://arxiv.org/pdf/2611.20496v1",
+    "sha256": "a26efbc979285372d3852f1593a3f8175c0a920352cb917f4bf0b129eaaeb3e3",
+    "repo": "https://github.com/SuperMatics-Inc/eliashberg-tc-bounds",
+    "commit": "25206c85b945f7420ca8cef2121fcc113219cc19",
+    "type": "preprint",
+    "supplements": ["10.5281/zenodo.24270482"]
+  },
+  {
+    "slug": "hidden-convexity-eliashberg",
+    "title": "Hidden convexity of the Eliashberg condensation energy: existence, uniqueness and continuity of the superconducting state",
+    "doi": "10.48550/arXiv.2611.21773",
+    "date": "2026-11-16",
+    "original_pdf": "https://arxiv.org/pdf/2611.21773v1",
+    "source_archive": "https://arxiv.org/src/2611.21773v1",
+    "sha256": "dda04541cd1afa5d5b1ba1ad229b26e59324eec31f4c0e6ba5a6431601057765",
+    "type": "preprint",
+    "supplements": []
+  }
+]

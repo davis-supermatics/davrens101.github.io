@@ -1,0 +1,88 @@
+{
+  "eliashberg-uniqueness": {
+    "label": "FIG. 1",
+    "page": 5,
+    "bbox": [
+      312.7802734375,
+      86.35447692871094,
+      566.2918701171875,
+      414.69805908203125
+    ],
+    "description": "Two diagrams show how spin angles are folded and how a strictly convex energy term lies below a chord. This is a schematic, not a numerical calculation.",
+    "sha256": "12b1740a0f460f15a77a3c3e78b8430d1759be4a6fc6dda4fb81b556b34cc124"
+  },
+  "gl-vortex-morse-indices": {
+    "label": "Figure 1",
+    "page": 4,
+    "bbox": [
+      75.29208374023438,
+      74.74073028564453,
+      536.8765869140625,
+      342.5393981933594
+    ],
+    "description": "Conditional full-plane Morse indices and the conjectured upper bound, by vortex degree. The two disagree at degrees seven and eight.",
+    "sha256": "a1092351bfa13a03049fff55c029d988470cc01d44fc4bb0b7bf2817b0fd2a5e"
+  },
+  "lll-lattice-stability": {
+    "label": "Figure 1",
+    "page": 10,
+    "bbox": [
+      75.17923736572266,
+      75.93743896484375,
+      535.667236328125,
+      342.98663330078125
+    ],
+    "description": "Partial mathematical stability map with certified stable, certified unstable and undecided regions. The undecided boxes do not establish a stability boundary.",
+    "sha256": "2dc2fe6e17a24163e109be3d31436366a3a2ababd46335f09677122611f6cf62"
+  },
+  "mustar-finite-window": {
+    "label": "Figure 1",
+    "page": 8,
+    "bbox": [
+      75.7176742553711,
+      75.9039535522461,
+      533.481689453125,
+      281.2950744628906
+    ],
+    "description": "Certified sufficient intervals under two cutoff conventions. The colors do not give an optimal endpoint, an interpolation, or a phase boundary.",
+    "sha256": "e2c7156710ae89771f8bdbe525b6af6b8e9fb998af032cdcd4bc14cc2a7dc004"
+  },
+  "phonon-pairing-ceiling-map": {
+    "label": "Figure 1",
+    "page": 4,
+    "bbox": [
+      95.87397766113281,
+      66.21337890625,
+      514.731201171875,
+      304.5155334472656
+    ],
+    "description": "The curve marks where two rigorous Holstein on-site pairing bounds agree. It does not locate a physical phase transition.",
+    "sha256": "b5cc18bc7eb2a7fc800a4201b30de1be14e434349685e6158b18991b7d8d4096"
+  },
+  "vertex-corrections-migdal-eliashberg-ceiling": {
+    "label": "Figure 1",
+    "page": 11,
+    "bbox": [
+      107.20716094970703,
+      70.18770599365234,
+      491.037353515625,
+      245.87826538085938
+    ],
+    "description": "Filled markers show certified nodes; open markers are unresolved, not unstable. Shading and arrows mark the full-coupling windows proved in the paper.",
+    "sha256": "01dac1e13f0182ffeb1d5dafd156e28aa2f8f66290d9af4d97e5c57fe172409d"
+  },
+  "eliashberg-tc-bounds": {
+    "label": "Fig. 1",
+    "page": 8,
+    "bbox": [121.68693542480469, 69.45067596435547, 499.0362548828125, 183.64151000976562],
+    "description": "Sign pattern of the transfer operator and its terms on a finite set of frequencies. The full operator is indefinite, but the proof gives a non-negative form on the cone used in the comparison.",
+    "sha256": "b18094757b95f4b8cc57fdc6cdaaa1999ebe2a114763e548de052f3a70e24e90"
+  },
+  "hidden-convexity-eliashberg": {
+    "label": "Fig. 1",
+    "page": 18,
+    "bbox": [121.41459655761719, 70.83338165283203, 497.6809997558594, 222.3201141357422],
+    "description": "Illustrative finite-chain samples of the gap and order parameter for Einstein phonons and the gamma model. The plot is not evidence of a continuum limit or a measurement.",
+    "sha256": "cf9f14f0255b2cd9c467cf7b6248d424533eb4520b0c4e1dee10056050fbdf97"
+  }
+}

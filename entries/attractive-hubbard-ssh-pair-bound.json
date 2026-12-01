@@ -1,0 +1,19 @@
+{
+  "theme": "lattice",
+  "summary": "When a lattice vibration changes the hopping between neighboring sites, can electron-pair correlations still be bounded without treating the vibration as instantaneous? In a square-lattice Hubbard model with on-site attraction, the paper proves that correlations between on-site pairs decay exponentially with distance in a specified parameter regime. This puts a ceiling on the temperature where such pair order could occur, without showing that it occurs at any temperature.",
+  "scope": "Spinful electrons on square tori of side L ≥ 4, with strictly positive on-site attraction U_eff and one harmonic oscillator per nearest-neighbor bond. The finite-volume bound is grand canonical, uniform in chemical potential and every positive oscillator frequency. Canonical transfer is only in the thermodynamic limit. Pure SSH at U_eff = 0, other pairing observables, and real materials are not covered.",
+  "results": [
+    ["Conditions for the bound", "βt²/U_eff ≤ 2⁻²⁷ and βg²/K ≤ 2⁻¹³", "β is inverse temperature, t is bare hopping, g is the bond coupling, and K is the spring constant (Theorem 1, p. 2)."],
+    ["Pair correlation at distinct sites", "|⟨Δₓ†Δᵧ⟩| ≤ (1965840/475579)(48645/524224)^d", "d is graph distance (Theorem 1, p. 2)."],
+    ["Absolute pair-correlation row sum", "≤ 308086835615302339/107564263537529539 < 3", "At a fixed starting site, sum the absolute correlations over all sites, including that site (Theorem 1, p. 2)."],
+    ["Canonical limit", "Same distance bound at every total filling ν ∈ [0, 2]", "For each fixed nonzero displacement, with vanishing off-site correlations at the endpoint fillings; also covers balanced spin sectors (Theorem 2, p. 2)."],
+    ["Pair-order temperature ceiling", "k_B T_pair ≤ max(2²⁷t²/U_eff, 2¹³g²/K)", "Upper bound on a possible transition, not an estimate of where one occurs (Corollary 1, p. 2)."]
+  ],
+  "replay": "The public replay in replay/replay.py checks exact rational identities, outward-rounded intervals, cluster constants, and a finite numerical sanity scan. Its mutant mode checks rejection of 16 deliberately altered cases. It does not formalize the functional analysis, oscillator trace identities, infinite cluster expansion, or canonical thermodynamic transfer (replay/README.md).",
+  "review": "The paper discloses that AI agents generated the proofs, code, and drafts under Davis Rens’ direction and that separate AI agents performed independent reviews. The preprint has not been peer reviewed.",
+  "visual": {
+    "kind": "diagram",
+    "nodes": ["Positive on-site attraction and harmonic bond vibrations", "Group connected hopping paths using exact oscillator correlations", "Pair correlations decay exponentially in the stated regime"],
+    "caption": "Schematic of the argument for the square-lattice model, not a plot of measured correlations."
+  }
+}

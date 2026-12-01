@@ -1,0 +1,14 @@
+{
+  "theme": "effective",
+  "summary": "How high can the pairing onset temperature be when several channels interact in a centered Eliashberg model? This paper bounds that temperature using a single measure of the phonon interaction strength. Two exact arithmetic checks support a tighter ceiling than version 1, but the best possible ceiling for the coupled class is still unknown.",
+  "scope": "The upper bound is for the centered finite-channel class with even, bounded densities of states, reciprocal nonnegative phonon glue and an admissible matched normal branch. It does not improve the separate causal-class bound and does not apply to nonlinear pairing, lattice order, or a measured transition.",
+  "results": [
+    ["Centered onset ceiling", "Scent ≤ √(6811/5000)/(2π)", "Scent is the supremum of kBTlin/√ρ over the centered class, where ρ is the operator norm of the glue-moment matrix; Theorem 1"],
+    ["Certified reserve", "3189/10000", "Lower bound certified by two exact covers; Proposition 3 and certificate section. The next tested grid point, 3190/10000, was unresolved."],
+    ["Strict onset statement", "kBTlin < [√(341/250)/(2π)]√ρ", "This coefficient was the version 1 supremum bound. Version 2 proves a bare stability gap of 9/6820 at this threshold; Theorem 1"],
+    ["Unresolved sharpness", "C∞ ≤ Scent ≤ C₃", "The scalar Einstein value is a lower benchmark for the centered supremum, with no equality established for the full coupled class; Remark 2 and open-question section"]
+  ],
+  "replay": "The committed transcript at records/aniso-close/CHECKS.txt records two exact covers, one over a symmetric domain and one over the full domain, and 20 deliberate corruptions rejected at mathematical checks. The replays certify the arithmetic underpinning the reserve, not the full analytic reduction, attainment of the bound, or the global maximum.",
+  "review": "The preprint discloses AI-generated proofs, code and drafts under Davis Rens’s direction and independent reviews by separate AI agents. It has not been peer reviewed.",
+  "visual": {"kind":"chart","caption":"Upper endpoints of the exact decimal enclosures for the version 1 and version 2 supremum coefficients. These are bounds, not observed onset temperatures.","source":"records/aniso-close/CHECKS.txt","values":[["Version 1 upper bound", "0.1858777114719169",0.1858777114719169],["Version 2 upper bound","0.1857550243987983",0.1857550243987983]]}
+}
