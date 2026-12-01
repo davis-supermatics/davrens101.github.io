@@ -1,4 +1,4 @@
-"""Build the personal research site; only the Python standard library is required."""
+"""Build the personal portfolio and research archive using only the standard library."""
 from datetime import date
 from hashlib import sha256
 from html import escape
@@ -9,7 +9,7 @@ import shutil
 import sys
 from xml.sax.saxutils import escape as xml
 
-from figures import chart, diagram, lattice_art, replay_values
+from figures import chart, diagram, replay_values
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
@@ -17,17 +17,11 @@ ORIGIN = 'https://davrens101.github.io'
 CC = 'https://creativecommons.org/licenses/by/4.0/'
 SUPERSCRIPT_DIGITS = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
 EXPONENT = re.compile(r'\^(?:\(([^()]*(?:\([^()]*\)[^()]*)*)\)|(\|[^|]+\||[A-Za-z]+|[0-9]+))')
-PROFILES = [('GitHub', 'https://github.com/davrens101'), ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
-            ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'), ('LinkedIn', 'https://www.linkedin.com/in/davisrens/')]
 THEMES = {
-    'effective': ('Pairing equations', 'Separate the temperature where a model first becomes unstable from the energy question of which state actually wins.',
-                  ('Phonon spectrum', 'Linear onset', 'Energy minimum'), 'migdal-eliashberg-pairing-onset-ceilings'),
-    'lattice': ('Lattice models', 'Find when pairs stay correlated far apart in a lattice model, and when those correlations must fade.',
-                ('Local interactions', 'Pair correlation', 'Decay or order'), 'holstein-strong-coupling-pair-ceiling'),
-    'barriers': ('Where methods stop', 'Use exact examples to show what a proposed proof can and cannot establish.',
-                 ('Proposed shortcut', 'Exact test case', 'Limit of the method'), 'linear-pairing-ceiling-obstructions'),
-    'certificates': ('Vortices & stability', 'Use rigorous computational bounds to tell when a mathematical stability claim is justified.',
-                      ('Perturbation', 'Spectral bounds', 'Stability claim'), 'gl-vortex-morse-indices'),
+    'effective': ('Pairing equations', 'Separate the temperature where a model first becomes unstable from the energy question of which state actually wins.'),
+    'lattice': ('Lattice models', 'Find when pairs stay correlated far apart in a lattice model, and when those correlations must fade.'),
+    'barriers': ('Where methods stop', 'Use exact examples to show what a proposed proof can and cannot establish.'),
+    'certificates': ('Vortices & stability', 'Use rigorous computational bounds to tell when a mathematical stability claim is justified.'),
 }
 
 
@@ -74,7 +68,7 @@ def page(path, title, summary, content, citations=None, article=False):
 <header class="site-head"><div class="wrap"><a class="wordmark" href="/">Davis Rens</a>
 <nav aria-label="Main"><a href="/research/">Research</a><a href="https://github.com/davrens101">GitHub</a></nav></div></header>
 <main id="main" class="{cls}">{content}</main>
-<footer><div class="wrap"><p>Davis Rens · Independent archive of public research</p>
+<footer class="research-footer"><div class="wrap"><p>Davis Rens · Independent archive of public research</p>
 <p>All manuscripts retain their original attribution and {a('CC BY 4.0 license', CC)}. Software retains its original license.</p></div></footer>
 </body></html>'''
 
@@ -172,34 +166,13 @@ def cards(papers, figures):
 
 
 def research(papers, figures):
-    jumps = ' '.join(a(title, '#' + key) for key, (title, _, _, _) in THEMES.items())
+    jumps = ' '.join(a(title, '#' + key) for key, (title, _) in THEMES.items())
     groups = ''.join(f'''<section class="theme-group" id="{key}"><h2>{e(title)}</h2><p class="intro">{e(takeaway)}</p>
-{cards([p for p in papers if p['theme'] == key], figures)}</section>''' for key, (title, takeaway, _, _) in THEMES.items())
+{cards([p for p in papers if p['theme'] == key], figures)}</section>''' for key, (title, takeaway) in THEMES.items())
     body = f'''<header class="index-head"><p class="kicker">Public research archive</p><h1>Research papers</h1>
 <p class="lede">Results, assumptions and ways to check the work, organized by what the papers ask.</p><nav class="links" aria-label="Research themes">{jumps}</nav></header>{groups}
 <section><h2>Supplementary material</h2><p>{a('Certified gamma-model constants: archived replay', 'https://doi.org/10.5281/zenodo.24366341')}</p></section>'''
     return page('research/', 'Research papers | Davis Rens', 'Browse Davis Rens’s public research on pairing, lattice correlations and certified stability.', body)
-
-
-def home(papers):
-    picks = {p['slug']: p for p in papers}
-    theme_cards = ''.join(f'''<article class="card"><div class="art">{diagram(nodes)}</div>
-<div class="card-text"><h3>{a(title, '/research/#' + key)}</h3><p>{e(takeaway)}</p></div></article>''' for key, (title, takeaway, nodes, _) in THEMES.items())
-    rows = []
-    for _, _, _, featured in THEMES.values():
-        p = picks[featured]
-        name, value, scope = p['results'][0]
-        rows.append((a(name, link(p)), value, scope))
-    body = f'''<section class="hero"><div><p class="kicker">AI for materials science and physics</p><h1>Davis Rens</h1>
-<p class="lede">I build AI tools for materials science. My research asks how electrons pair, what can rule pairing out, and how to check the answers.</p>
-<p class="links">{a('Explore the research', '/research/')} {' '.join(a(n, u) for n, u in PROFILES)}</p></div>
-<div class="hero-visual">{lattice_art()}</div></section>
-<section><h2>What I work on</h2><div class="grid">{theme_cards}</div></section>
-<section><h2>Results at a glance</h2><p class="intro">These are results about specified mathematical models and proof methods, not measurements or predictions for materials.</p>
-{table(('Result', 'Value or statement', 'Conditions and source location'), rows)}</section>
-<section class="reading"><h2>How I work</h2><p>I studied chemistry and physics at UC Berkeley, worked on nanomaterials at Berkeley Lab and on quantum computing at Rigetti, and co-founded SuperMatics in 2026.</p>
-<p>AI agents draft proofs and write code under my direction, and separate agents review the work. Where a piece of an argument can be checked mechanically, I publish the checks, such as exact arithmetic, interval enclosures or Lean proofs of finite steps. Those checks do not replace the rest of the mathematical argument.</p></section>'''
-    return page('', 'Davis Rens | AI and materials science', 'Davis Rens builds AI tools for materials science and publishes mathematical work on electronic pairing and certified stability.', body)
 
 
 def build():
@@ -227,7 +200,7 @@ def build():
     for paper in papers:
         write(link(paper).strip('/') + '/index.html', paper_page(paper, figures[paper['slug']]))
     write('assets/papers/sha256.txt', ''.join(files))
-    write('index.html', home(papers))
+    write('index.html', (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8'))
     write('research/index.html', research(papers, figures))
     urls = ['/', '/research/', *(link(p) for p in papers)]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{xml(ORIGIN + url)}</loc></url>\n' for url in urls) + '</urlset>\n')
