@@ -58,19 +58,3 @@ def chart(values):
                      f'<rect x="{left}" y="{y+12}" width="{extent}" height="13" rx="6" fill="#dfe9dc"/>',
                      f'<rect x="{min(zero,end):.3f}" y="{y+12}" width="{abs(end-zero):.3f}" height="13" rx="6" fill="#43836e"/>'))
     return svg(''.join(body), '; '.join(f'{name}: {value}' for name, value, _ in values), 32 + 67*len(values))
-
-
-def lattice_art():
-    points = []
-    for y in range(5):
-        for x in range(7):
-            u, v = 45 + 68*x + 19*y, 55 + 49*y
-            if x < 6:
-                points.append(f'<path d="M{u} {v}h68"/>')
-            if y < 4:
-                points.append(f'<path d="M{u} {v}l19 49"/>')
-            points.append(f'<circle cx="{u}" cy="{v}" r="3.5" fill="currentColor" stroke="none"/>')
-    space = '<g fill="none" stroke="currentColor" opacity=".38">' + ''.join(points) + '</g>'
-    pairing = ('<path d="M200 104C246 44 358 87 387 153S469 230 501 202" fill="none" stroke="currentColor" stroke-width="3"/>'
-               '<g fill="#5b957b" stroke="#eff8ee" stroke-width="2"><circle cx="200" cy="104" r="10"/><circle cx="387" cy="153" r="10"/><circle cx="501" cy="202" r="10"/></g>')
-    return svg(space + pairing, 'Schematic lattice with a highlighted path between sites; not a data plot.', 313, 600)
