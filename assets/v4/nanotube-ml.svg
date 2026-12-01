@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Carbon nanotube device data pipeline</title>
+  <desc id="desc">Raman, FTIR, and SEM signals from a carbon nanotube device feed a Rust and Python pipeline. A PyTorch feature extractor turns the processed signals into features used to flag anomalies. The signals shown are schematic.</desc>
+  <rect width="1600" height="1000" fill="#0d0d0d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#888" stroke-width="4">
+      <path d="M418 280h88m0-142v284m0-284h106m-16-12 16 12-16 12m-90 130h106m-16-12 16 12-16 12m-90 130h106m-16-12 16 12-16 12"/>
+      <path d="M956 138h53v284h-53m0-142h181m-17-12 17 12-17 12"/>
+      <path d="M1403 280h25q54 0 54 54v355q0 54-54 54H925m17-12-17 12 17 12M675 743H427m17-12-17 12 17 12"/>
+      <circle cx="506" cy="280" r="7" fill="#dedede" stroke="none"/>
+      <circle cx="1009" cy="280" r="7" fill="#dedede" stroke="none"/>
+    </g>
+    <g stroke="#ddd" stroke-width="4">
+      <!-- Contacts and a carbon nanotube drawn as a cylindrical lattice. -->
+      <path d="M114 246h67v68h-67zm224 0h67v68h-67zM114 326h291m-224-64h157m-157 36h157"/>
+      <path d="m183 280 16-18 16 18-16 18-16-18 32 0 16-18 16 18-16 18-16-18 32 0 16-18 16 18-16 18-16-18 32 0 16-18 16 18-16 18-16-18h32l16-18m-16 18 16 18"/>
+      <!-- The traces are schematics, not device data. -->
+      <path d="M652 158h120m-120-12h17l12-19 9 19h14l13-39 13 39h13l11-19 10 19h8"/>
+      <path d="M652 307h120m-120-42h17l11 27 12-27h18l9 15 11-15h12l11 34 11-34h8"/>
+      <rect x="652" y="387" width="120" height="70" rx="5"/>
+      <path d="M664 447q24-15 43-26t52-22m-95 32q16-7 34-19t42-16m-52 52q28-21 71-33" stroke="#a9a9a9"/>
+      <!-- Local data pipeline. -->
+      <rect x="1217" y="229" width="154" height="102" rx="8"/>
+      <path d="M1217 251h154m-132 24 17 15-17 15m30 0h31m18-16h30m-30 16h15"/>
+      <!-- Features condense to a smaller vector. -->
+      <g transform="translate(1598) scale(-1 1)">
+        <path d="M733 699h129m-129 22h129m-129 22h129m-129 22h129m-129 22h129" stroke="#666"/>
+        <path d="m747 699 104 22m-104 0 104 66m-104-44h104m-104 22 104-44m-104 66 104-44"/>
+        <g fill="#0d0d0d">
+          <circle cx="747" cy="699" r="7"/><circle cx="747" cy="721" r="7"/>
+          <circle cx="747" cy="743" r="7"/><circle cx="747" cy="765" r="7"/>
+          <circle cx="747" cy="787" r="7"/>
+        </g>
+        <g fill="#ddd"><circle cx="851" cy="721" r="7"/><circle cx="851" cy="743" r="7"/><circle cx="851" cy="787" r="7"/></g>
+      </g>
+      <!-- Final flag. -->
+      <path d="M256 794V691h104l-19 30 19 30H256m-19 43h38m33-87v17"/>
+      <circle cx="308" cy="735" r="3" fill="#ddd"/>
+    </g>
+  </g>
+  <g fill="#f2f2f2" font-family="ui-monospace, Consolas, monospace" font-size="47">
+    <text x="259" y="419" text-anchor="middle">Carbon nanotube <tspan x="259" dy="51">device</tspan></text>
+    <text x="803" y="154">Raman</text>
+    <text x="803" y="296">FTIR</text>
+    <text x="803" y="438">SEM</text>
+    <text x="1294" y="419" text-anchor="middle">Rust/Python <tspan x="1294" dy="51">pipeline</tspan></text>
+    <text x="798" y="867" text-anchor="middle">PyTorch <tspan x="798" dy="51">feature extractor</tspan></text>
+    <text x="298" y="867" text-anchor="middle" font-weight="700">Anomaly flag</text>
+  </g>
+</svg>

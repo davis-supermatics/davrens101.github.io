@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Career milestones from 2022 to 2026</title>
+  <desc id="desc">Berkeley Lab in 2022, Yang Group in 2023, Rigetti in 2024, then Senior at Rigetti, SuperMatics in 2026, and exited SuperMatics in November 2026.</desc>
+  <rect width="1600" height="400" fill="#0d0d0d"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 200h1456m-18-12 18 12-18 12" stroke="#888"/>
+    <path d="M1160 200h255" stroke="#ebebeb"/>
+    <path d="M196 164v36m231 0v36m249-72v36m242 0v36m242-72v36" stroke="#888"/>
+    <g fill="#0d0d0d" stroke="#d0d0d0">
+      <circle cx="196" cy="200" r="11"/>
+      <circle cx="427" cy="200" r="11"/>
+      <circle cx="676" cy="200" r="11"/>
+      <circle cx="918" cy="200" r="11"/>
+      <circle cx="1160" cy="200" r="12"/>
+    </g>
+    <path d="M1415 220v16" stroke="#ededed"/>
+    <circle cx="1415" cy="200" r="21" fill="#0d0d0d" stroke="#ededed"/>
+    <circle cx="1415" cy="200" r="10" fill="#ededed" stroke="none"/>
+  </g>
+  <g fill="#dedede" font-family="ui-monospace, Consolas, monospace" font-size="45" text-anchor="middle">
+    <text x="196" y="94">Berkeley Lab</text>
+    <text x="427" y="288">Yang Group</text>
+    <text x="676" y="94">Rigetti</text>
+    <text x="918" y="288">Senior at Rigetti</text>
+    <text x="1160" y="94">SuperMatics</text>
+    <text x="1415" y="288" fill="#fafafa" font-weight="700">Exited</text>
+    <g fill="#bdbdbd" font-size="43">
+      <text x="196" y="143">2022</text>
+      <text x="427" y="337">2023</text>
+      <text x="676" y="143">2024</text>
+      <text x="1160" y="143">2026</text>
+      <text x="1415" y="337" fill="#fafafa" font-weight="700">Nov 2026</text>
+    </g>
+  </g>
+</svg>

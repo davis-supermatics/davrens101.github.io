@@ -10,6 +10,7 @@ import sys
 from xml.sax.saxutils import escape as xml
 
 from figures import chart, diagram, replay_values
+from portfolio import CASES, HOME_DESCRIPTION, HOME_TITLE, case_page, case_path, metadata, work_index
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
@@ -200,9 +201,15 @@ def build():
     for paper in papers:
         write(link(paper).strip('/') + '/index.html', paper_page(paper, figures[paper['slug']]))
     write('assets/papers/sha256.txt', ''.join(files))
-    write('index.html', (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8'))
+    template = (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8')
+    write('index.html', template.replace('<!-- portfolio-meta -->',
+          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1))
+    write('work/index.html', work_index(ORIGIN))
+    for number, case in enumerate(CASES, 1):
+        sections = (ROOT / 'templates' / 'work' / (case[0] + '.html')).read_text(encoding='utf-8')
+        write(case_path(case[0]).lstrip('/') + 'index.html', case_page(ORIGIN, number, case, sections))
     write('research/index.html', research(papers, figures))
-    urls = ['/', '/research/', *(link(p) for p in papers)]
+    urls = ['/', '/work/', *(case_path(case[0]) for case in CASES), '/research/', *(link(p) for p in papers)]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{xml(ORIGIN + url)}</loc></url>\n' for url in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
     write('.nojekyll', '')

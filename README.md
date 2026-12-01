@@ -12,7 +12,9 @@ python3 -m http.server --directory _site 8000
 
 The builder uses only Python's standard library. It recreates its own `_site/` directory, checks each manuscript hash, and produces the Highwire metadata, sitemap, and public PDF checksum file. Open `http://localhost:8000/` to preview; the HTML uses root-relative URLs. `scripts/screenshots.py CHROMIUM _site OUTPUT_DIR` captures the four named pages at two viewport sizes.
 
-The home page is maintained in `templates/home.html`. `assets/site.css` styles the archive and sets shared defaults; `assets/career.css` styles the portfolio. `assets/career.js` adds the canvas field, active timeline, and motion without hiding content when scripting is unavailable. Reduced-motion and touch settings disable the effects that depend on motion or a fine pointer.
+The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, and portfolio metadata. Edit case narratives and their inline SVGs in `templates/work/`. The black-and-white social card is `assets/portfolio-card.png` (1200 × 630).
+
+`assets/site.css` styles the archive and sets shared defaults; `assets/career.css` and `assets/work.css` style the portfolio. `assets/career.js` adds the canvas field, active timeline, and motion without hiding unscripted or unrevealed content. Reduced-motion and touch settings disable effects that depend on motion or a fine pointer.
 
 ## Sources and figures
 
