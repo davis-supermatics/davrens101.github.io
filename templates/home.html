@@ -9,6 +9,16 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/career.css">
   <script src="/assets/career.js" defer></script>
+  <link rel="stylesheet" href="/assets/v5/atoms-to-wire.css">
+  <link rel="stylesheet" href="/assets/v5/verify-flow.css">
+  <link rel="stylesheet" href="/assets/v5/cooldown.css">
+  <link rel="stylesheet" href="/assets/v5/pairing-toy.css">
+  <link rel="stylesheet" href="/assets/v5/oss-constellation.css">
+  <script src="/assets/v5/atoms-to-wire.js" defer></script>
+  <script src="/assets/v5/verify-flow.js" defer></script>
+  <script src="/assets/v5/cooldown.js" defer></script>
+  <script src="/assets/v5/pairing-toy.js" defer></script>
+  <script src="/assets/v5/oss-constellation.js" defer></script>
 </head>
 <body class="career-page home-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,31 +48,34 @@
             <a class="hero-link" href="#contact">Contact</a>
           </div>
         </div>
-        <figure class="hero-portrait media" data-parallax>
-          <img src="/assets/photos/davis.jpg" alt="Portrait of Davis Rens" width="800" height="800" fetchpriority="high">
-        </figure>
+        <div data-v5="atoms-to-wire"><img src="/assets/v5/atoms-to-wire-static.svg" alt="A crystal lattice transitions into a copper wire and a coil"></div>
       </div>
     </section>
 
     <section class="career-section now" id="start" aria-labelledby="start-title">
       <div class="work-wrap">
         <header class="section-heading" data-reveal><span class="section-number" aria-hidden="true">01</span><h2 id="start-title">Now</h2></header>
-        <div class="focus-grid">
-          <a class="image-card focus-card" href="/work/verified-research-agents/" data-reveal>
-            <span class="project-art media"><img src="/assets/v4/verify-gate.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
-            <h3>AI for science <span aria-hidden="true">↗</span></h3>
-            <p>Research agents with independent checks.</p>
-          </a>
-          <a class="image-card focus-card" href="/work/rigetti-cryogenics/" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/focus-quantum.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <h3>Quantum hardware <span aria-hidden="true">↗</span></h3>
-            <p>Thermal models down to 10 mK.</p>
-          </a>
-          <a class="image-card focus-card" href="#opensource" data-reveal>
-            <span class="project-art media"><img src="/assets/v3/focus-oss.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
-            <h3>Open-source ML <span aria-hidden="true">↘</span></h3>
-            <p>Scientific software, from force fields to simulation.</p>
-          </a>
+        <div class="now-layout">
+          <div class="focus-grid">
+            <a class="image-card focus-card" href="/work/verified-research-agents/" data-reveal>
+              <span class="project-art media"><img src="/assets/v4/platform-loop.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+              <h3>AI for science <span aria-hidden="true">↗</span></h3>
+              <p>Research agents with independent checks.</p>
+            </a>
+            <a class="image-card focus-card" href="/work/rigetti-cryogenics/" data-reveal>
+              <span class="project-art media"><img src="/assets/v3/focus-quantum.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+              <h3>Quantum hardware <span aria-hidden="true">↗</span></h3>
+              <p>Thermal models down to 10 mK.</p>
+            </a>
+            <a class="image-card focus-card" href="#opensource" data-reveal>
+              <span class="project-art media"><img src="/assets/v3/focus-oss.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+              <h3>Open-source ML <span aria-hidden="true">↘</span></h3>
+              <p>Scientific software, from force fields to simulation.</p>
+            </a>
+          </div>
+          <figure class="hero-portrait media" data-parallax>
+            <img src="/assets/photos/davis.jpg" alt="Portrait of Davis Rens" width="800" height="800" loading="lazy" decoding="async">
+          </figure>
         </div>
       </div>
     </section>
@@ -101,12 +114,12 @@
             <h3>Eliashberg bounds <span aria-hidden="true">↗</span></h3>
           </a>
           <a class="image-card" href="/work/orb-models/" data-reveal>
-            <span class="project-art media"><img src="/assets/v4/oss-graph.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+            <span class="project-art media"><img src="/assets/v3/work-orb-models.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
             <p class="eyebrow">Nov 2026</p>
             <h3>orb-models stability fix <span aria-hidden="true">↗</span></h3>
           </a>
           <a class="image-card" href="/work/rigetti-cryogenics/" data-reveal>
-            <span class="project-art media"><img src="/assets/v4/fridge-stack.svg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+            <span class="project-art media"><img src="/assets/v3/work-rigetti-cryogenics.svg" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
             <p class="eyebrow">2024 to 2026</p>
             <h3>Rigetti cryogenics <span aria-hidden="true">↗</span></h3>
           </a>
@@ -127,9 +140,7 @@
             <img class="org-badge" src="/assets/v3/org-supermatics.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
             <div><h3>SuperMatics</h3><p class="role-meta">Co-founder, CSO · Feb to Nov 2026</p><p>Co-founded SuperMatics, a physical AI platform that designs superconducting hardware in software first, from what a device is made of to how it is manufactured. Exited in November 2026.</p></div>
           </div>
-          <figure class="project-art media">
-            <img src="/assets/v4/platform-loop.svg" alt="Materials, synthesis, wire, devices and manufacturing are designed in software, with measurements informing the next design" width="1600" height="1000" loading="lazy" decoding="async">
-          </figure>
+          <div data-v5="verify-flow"><img src="/assets/v5/verify-flow-static.svg" alt="Illustrated verification process: AI agents draft code, proofs and designs. Drafts pass through code execution, interval checks, Lean 4 proofs and independent review. A failed draft returns to the agents for revision. A passed draft is published with its check."></div>
         </article>
         <figure class="career-map media" data-reveal>
           <img src="/assets/v4/career-path.svg" alt="Career milestones from Berkeley Lab in 2022 to SuperMatics in 2026" width="1600" height="400" loading="lazy" decoding="async">
@@ -160,6 +171,10 @@
             </div>
           </div>
         </div>
+        <figure class="experience-cooldown">
+          <div data-v5="cooldown"><img src="/assets/v5/cooldown-static.svg" width="640" height="590" alt="Dilution refrigerator stages from 300 K to 10 mK and the qubit chip."></div>
+          <figcaption>Cryogenic operations and cabling at Rigetti, down to 10 mK.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -171,8 +186,10 @@
         </header>
         <div class="figure-grid">
           <figure class="research-figure" data-reveal>
-            <a class="figure-link" href="/research/eliashberg-tc-bounds/" aria-labelledby="bounds-caption"><img src="/assets/figures/eliashberg-tc-bounds.png" alt="Plot of transfer operator terms on a finite frequency set" width="1049" height="319" loading="lazy" decoding="async"></a>
-            <figcaption id="bounds-caption">Eliashberg bounds on critical temperature</figcaption>
+            <div data-v5="pairing-toy">
+              <img src="/assets/v5/pairing-toy-static.svg" alt="Pairing Lab. A static example with three phonon peaks and an Allen-Dynes estimate. Allen-Dynes estimate, for illustration only. My papers prove bounds on Tc for stated classes of the Eliashberg model.">
+            </div>
+            <figcaption><a class="text-link" href="/research/eliashberg-tc-bounds/">Eliashberg bounds on critical temperature</a></figcaption>
           </figure>
           <figure class="research-figure" data-reveal>
             <a class="figure-link" href="/research/hidden-convexity-eliashberg/" aria-labelledby="gap-caption"><img src="/assets/figures/hidden-convexity-eliashberg.png" alt="Finite-chain plots of the gap and order parameter" width="1046" height="422" loading="lazy" decoding="async"></a>
@@ -188,6 +205,10 @@
           <span class="section-number" aria-hidden="true">05</span><h2 id="opensource-title">Open source</h2>
           <a class="text-link section-link" href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests"><span data-count aria-hidden="true">65</span><span class="visually-hidden">65</span> merged PRs in 40 repos <span aria-hidden="true">↗</span></a>
         </header>
+        <div data-v5="oss-constellation">
+          <img src="/assets/v5/oss-constellation-static.svg" alt="Contribution atlas of Davis Rens's merged open-source work, grouped into scientific computing and tools, machine learning, and quantum repositories. Stars represent repositories and moons represent individual merged pull requests." width="1100" height="478">
+        </div>
+        <noscript>
         <ul class="repo-list" data-reveal>
           <li><span class="repo-mark" aria-hidden="true">Xu</span><span>xrayutilities <small>6 PRs</small></span></li>
           <li><span class="repo-mark" aria-hidden="true">M</span><span>MACE <small>3 PRs</small></span></li>
@@ -196,6 +217,7 @@
           <li><span class="repo-mark" aria-hidden="true">Q</span><span>qibo <small>3 PRs</small></span></li>
           <li><span class="repo-mark" aria-hidden="true">orb</span><span>orb-models <small>2 PRs</small></span></li>
         </ul>
+        </noscript>
       </div>
     </section>
 

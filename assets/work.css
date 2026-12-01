@@ -89,7 +89,7 @@
   font-size: clamp(1rem, 1.25vw, 1.14rem);
   line-height: 1.65;
 }
-.case-intro {
+.case-intro:has(> .case-hero) {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: var(--work-gap);
@@ -127,6 +127,8 @@
   font: 500 .68rem/1.3 var(--mono);
   letter-spacing: .02em;
 }
+.case-graphic { margin-block: var(--work-gap); }
+.case-graphic figcaption { color: var(--muted); }
 .case-hero figcaption, .case-paper-figure figcaption {
   max-width: 66ch;
   margin-top: .55rem;
@@ -196,7 +198,7 @@
 
 @media (max-width: 58rem) {
   .work-page .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-intro { grid-template-columns: minmax(0, 1fr); }
+  .case-intro:has(> .case-hero) { grid-template-columns: minmax(0, 1fr); }
   .case-hero { max-width: 40rem; }
 }
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <title>Verification bench, a static process illustration</title>
+  <desc>Drafts from AI agents move through four checks. Failed drafts follow the copper revision loop back to the agents. Passed drafts are published with their check.</desc>
+  <defs>
+    <style>
+      .bed{fill:#111415}.panel{fill:#171a1b}.rule{stroke:#353b3e}.copy{fill:#f3f5f5;font-family:system-ui,sans-serif}.mono{fill:#b3bec2;font:600 10px monospace;letter-spacing:1px}.name{font-size:14px;font-weight:650}.title{font-size:23px;font-weight:700}.body{font-size:13px}.route{fill:none;stroke:#C8742F;stroke-opacity:.75}.flow{fill:none;stroke:#666f72}.arrow{stroke:#b3bec2}.ice{stroke:#6CCFF6}.return{stroke:#C8742F}.ice-text{fill:#6CCFF6}.return-text{fill:#C8742F}.mark{fill:none;stroke-width:1.2;stroke-linejoin:round}.draft{fill:#111415;stroke:#e5edef}.portrait{display:none}
+      @media (max-aspect-ratio:8/7){.portrait{display:inline}.landscape{display:none}}
+    </style>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".55" fill="#3a4346"/></pattern>
+    <path id="chip" d="M-5-8H5L8-5V5L5 8H-5L-8 5V-5Z"/>
+    <path id="card" d="M-8-12H8L12-8V8L8 12H-8L-12 8V-8Z"/>
+    <g id="gate" fill="#111415">
+      <path d="M-12-19H12L19-12V12L12 19H-12L-19 12V-12Z" stroke="#758084"/>
+      <path d="M-8-13H8L13-8V8L8 13H-8L-13 8V-8Z" stroke="#485255"/>
+    </g>
+    <g id="code"><use href="#chip" class="draft"/><path d="M-2-3-5 0l3 3m4-6 3 3-3 3" class="mark arrow"/></g>
+    <g id="proof"><use href="#chip" class="draft"/><path d="M-4-3H4M-4 0H1M-4 3H3" class="mark arrow"/></g>
+    <g id="design"><use href="#chip" class="draft"/><path d="m0-4 4 4-4 4-4-4Z" class="mark arrow"/></g>
+    <g id="passed"><use href="#chip" class="bed ice"/><path d="m-4 0 3 3 5-6" class="mark ice"/></g>
+    <g id="back"><use href="#chip" class="bed return"/><path d="m0-4 4 4-4 4-4-4Z" class="mark return"/></g>
+    <g id="stack" class="bed ice">
+      <use href="#card" x="12" y="-9" opacity=".35"/><use href="#card" x="8" y="-6" opacity=".5"/>
+      <use href="#card" x="4" y="-3" opacity=".7"/><use href="#card"/><use href="#passed"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" class="bed"/>
+  <svg class="landscape" width="100%" height="100%" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid meet">
+    <rect width="1000" height="430" fill="url(#dots)"/>
+    <path class="panel" d="M0 0H1000V68H0Z M0 340H1000V430H0Z"/>
+    <path class="rule" d="M0 68H1000M0 340H1000"/>
+    <text x="26" y="26" class="mono">PROCESS ILLUSTRATION</text>
+    <text x="26" y="52" class="copy title">Verification bench</text>
+    <text x="974" y="38" class="mono" text-anchor="end">STATIC DIAGRAM</text>
+    <path d="M90 201H890M90 207H890" class="flow"/>
+    <path class="route" d="M90 204V272L100 281H727L735 273V204 M567 281l8-8v-69 M407 281l8-8v-69 M247 281l8-8v-69"/>
+    <path d="m337 277-4 4 4 4" class="mark return"/>
+    <g text-anchor="middle">
+      <text x="90" y="132" class="mono">DRAFTS IN</text><text x="90" y="152" class="copy name">AI agents</text>
+      <text x="255" y="132" class="mono">GATE 01</text><text x="255" y="152" class="copy name">Run the code</text>
+      <text x="415" y="132" class="mono">GATE 02</text><text x="415" y="152" class="copy name">Interval check</text>
+      <text x="575" y="132" class="mono">GATE 03</text><text x="575" y="152" class="copy name">Lean 4 proof</text>
+      <text x="735" y="132" class="mono">GATE 04</text><text x="735" y="152" class="copy name">Independent review</text>
+      <text x="890" y="132" class="mono ice-text">PASSED</text><text x="890" y="152" class="copy name">Published, with its check</text>
+      <text x="410" y="307" class="mono return-text">REVISION LOOP</text>
+    </g>
+    <use href="#code" x="90" y="204"/><use href="#proof" x="67" y="204"/>
+    <use href="#gate" x="255" y="204"/><use href="#gate" x="415" y="204"/><use href="#gate" x="575" y="204"/><use href="#gate" x="735" y="204"/>
+    <use href="#code" x="165" y="204"/><use href="#proof" x="337" y="204"/><use href="#design" x="495" y="204"/>
+    <use href="#code" x="655" y="204"/><use href="#passed" x="815" y="204"/><use href="#stack" x="890" y="204"/>
+    <use href="#back" x="518" y="281"/>
+    <text x="26" y="375" class="mono">03 TYPES OF DRAFT</text>
+    <text x="26" y="398" class="copy body">Code, proofs and designs. Failed drafts return for revision.</text>
+  </svg>
+  <svg class="portrait" width="100%" height="100%" viewBox="0 0 350 650" preserveAspectRatio="xMidYMid meet">
+    <rect width="350" height="650" fill="url(#dots)"/>
+    <path class="panel" d="M0 0H350V68H0Z M0 510H350V650H0Z"/>
+    <path class="rule" d="M0 68H350M0 510H350"/>
+    <text x="14" y="25" class="mono">PROCESS ILLUSTRATION</text>
+    <text x="14" y="49" class="copy title" style="font-size:19px">Verification bench</text>
+    <text x="336" y="38" class="mono" text-anchor="end">STATIC DIAGRAM</text>
+    <path d="M116 112V466M122 112V466" class="flow"/>
+    <path class="route" d="M119 112H46L37 121V385L46 394H119 M37 315l9 9h73 M37 244l9 9h73 M37 173l9 9h73"/>
+    <path d="m33 282 4-4 4 4" class="mark return"/>
+    <text x="0" y="0" class="mono return-text" text-anchor="middle" transform="translate(17 271) rotate(-90)">REVISION LOOP</text>
+    <text x="155" y="107" class="mono">DRAFTS IN</text><text x="155" y="126" class="copy name">AI agents</text>
+    <text x="155" y="177" class="mono">GATE 01</text><text x="155" y="196" class="copy name">Run the code</text>
+    <text x="155" y="248" class="mono">GATE 02</text><text x="155" y="267" class="copy name">Interval check</text>
+    <text x="155" y="319" class="mono">GATE 03</text><text x="155" y="338" class="copy name">Lean 4 proof</text>
+    <text x="155" y="389" class="mono">GATE 04</text><text x="155" y="408" class="copy name">Independent review</text>
+    <text x="155" y="453" class="mono ice-text">PASSED</text><text x="155" y="472" class="copy name">Published, with its check</text>
+    <use href="#proof" x="119" y="91"/><use href="#code" x="119" y="112"/>
+    <use href="#gate" x="119" y="182"/><use href="#gate" x="119" y="253"/><use href="#gate" x="119" y="324"/><use href="#gate" x="119" y="394"/>
+    <use href="#code" x="119" y="147"/><use href="#proof" x="119" y="217"/><use href="#design" x="119" y="288"/>
+    <use href="#code" x="119" y="358"/><use href="#passed" x="119" y="429"/><use href="#stack" x="119" y="466"/>
+    <use href="#back" x="37" y="354"/>
+    <text x="14" y="551" class="mono">03 TYPES OF DRAFT</text>
+    <text x="14" y="575" class="copy body">Code, proofs and designs.</text>
+    <text x="14" y="596" class="copy body">Failed drafts return for revision.</text>
+  </svg>
+</svg>
