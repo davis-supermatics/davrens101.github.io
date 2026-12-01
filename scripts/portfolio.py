@@ -1,7 +1,6 @@
 """Build the selected-work pages and share metadata for the portfolio."""
 from html import escape
 import json
-from pathlib import Path
 
 HOME_TITLE = 'Davis Rens | AI/ML Engineer & Physicist'
 HOME_DESCRIPTION = ('Physical AI, machine learning, and quantum hardware. '
@@ -15,10 +14,11 @@ IMAGE_ALT = 'Davis Rens, AI/ML engineer and physicist, beside a white contour fi
 # Newest work first, by exit, publication, merge, or role end date.
 CASES = (
     ('verified-research-agents', 'Physical AI', 'SuperMatics: Designing hardware in software',
-     'Co-founded SuperMatics, a physical AI platform that designs superconducting hardware in software first, '
-     'from what a device is made of to how it is manufactured. Exited in November 2026.',
+     'I co-founded SuperMatics and led its science and research engineering. We built a physical AI platform '
+     'to design manufacturable wire, magnets and power systems in software first, from property prediction '
+     'through synthesis planning and device simulation. I exited in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
-      ('Stack', 'Materials ML, Multi-agent pipelines, Lean 4'))),
+      ('Location', 'Berkeley, CA'))),
     ('eliashberg-bound', 'Mathematical physics', 'A sharp ceiling on critical temperature',
      'I proved a sharp bound in isotropic Eliashberg theory and formalized the finite core in Lean 4.',
      (('Role', 'Sole author'), ('Dates', 'November 2026'),
@@ -27,10 +27,12 @@ CASES = (
      'I contributed a fix to Orbital Materials’ open-source force-field library, keeping training gradients finite for molecular cells without volume.',
      (('Role', 'Open-source contributor'), ('Dates', 'November 9, 2026'),
       ('Stack', 'Python, PyTorch, Force fields'))),
-    ('rigetti-cryogenics', 'Quantum hardware', 'Wiring a quantum fridge',
-     'I rebuilt dilution-refrigerator thermal models and checked them against live telemetry and experiments, room temperature to 10 mK.',
-     (('Role', 'Senior Quantum Engineer'), ('Dates', 'May 2024 to May 2026'),
-      ('Stack', 'Python, Telemetry, Cryogenics'))),
+    ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
+     'Two years at Rigetti Computing, from intern to Senior Quantum Engineer, across cryogenic hardware, '
+     'thermal modeling, lab operations and the software that ran them, from room temperature down to 10 mK.',
+     (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
+               'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
+      ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
     ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
      'I moved spreadsheet-heavy device analysis into Rust and Python pipelines, then used PyTorch to flag measurements for review.',
      (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
@@ -38,59 +40,26 @@ CASES = (
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': 'Sped up materials research and hardware development by designing in software first.',
+    'verified-research-agents': 'Led the science and engineering behind a software-first approach to superconducting hardware.',
     'eliashberg-bound': 'Proved a model temperature ceiling and checked the finite core in Lean 4.',
     'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
-    'rigetti-cryogenics': 'Used 10 mK heat budgets to guide cabling and build plans.',
+    'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
     'berkeley-lab-ml': 'Replaced spreadsheet analysis with pipelines that flagged unusual device measurements.',
 }
 
-ASSETS = Path(__file__).resolve().parents[1] / 'assets'
-CASE_DIAGRAMS = {
-    'verified-research-agents': (
-        'platform-loop', 'Materials, synthesis, and device design lead to manufacturing, with testing guiding the next iteration.',
-        'The platform connected materials, device design and manufacturing in software.',
-    ),
-    'eliashberg-bound': (
-        'verify-gate', 'A candidate result passes through independent checks before release.',
-        'Verification workflow. The research figure below illustrates a step in the proof.',
-    ),
-    'orb-models': (
-        'oss-graph', 'Selected repositories in a network of 65 merged pull requests across 40 repositories.',
-        'The orb-models fix was one of 65 merged pull requests across 40 upstream projects.',
-    ),
-    'rigetti-cryogenics': (
-        'fridge-stack', 'A wiring path steps through cooling stages from room temperature to 10 mK.',
-        'Cooling-stage schematic, not a temperature trace.',
-    ),
-    'berkeley-lab-ml': (
-        'nanotube-ml', 'Spectra and images feed feature extraction beside a COMSOL device model.',
-        'Instruments and simulation inform device review.',
-    ),
-}
-
-# These two v3 diagrams show different parts of the work from the v4 art.
-CASE_FALLBACK_TEXT = {
-    'verified-research-agents': ('A draft goes to an independent checker before human review.',
-                                 'Independent verification was part of the platform’s research engine.'),
-    'eliashberg-bound': ('Model onset values lie below a ceiling line.',
-                         'Model ceiling schematic. The research figure below comes from the preprint.'),
-    'orb-models': ('A numerical stability patch leads to a public pull request.',
-                   'The public pull request carries the change and its validation.'),
-}
-
-CASE_MODULES = {
-    'verified-research-agents': 'verify-flow',
-    'eliashberg-bound': 'pairing-toy',
-    'orb-models': 'oss-constellation',
-    'rigetti-cryogenics': 'cooldown',
+CASE_HEROES = {
+    'verified-research-agents': ('lattice', '42', 'Sole-author preprints'),
+    'eliashberg-bound': ('ceiling', 'Lean 4', 'Formalization of the finite proof core'),
+    'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
+    'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),
+    'berkeley-lab-ml': ('grid', '3', 'Measurement methods: Raman, FTIR and electron microscopy'),
 }
 
 # Evidence and related reading before the next-case link. Rigetti has no public
 # artifact, so the role on the home timeline is the closest evidence.
 CASE_LINKS = {
-    'rigetti-cryogenics': (('Rigetti experience', '/#experience'), ('Research archive', '/research/')),
-    'verified-research-agents': (('Evidence: research archive', '/research/'),),
+    'rigetti-cryogenics': (('Rigetti career entry', '/#rigetti'), ('Research archive', '/research/')),
+    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Public research archive', '/research/')),
     'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
                          ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
     'berkeley-lab-ml': (('Evidence: patent application', 'https://patents.google.com/patent/AU2025200552A1/en'),
@@ -132,106 +101,109 @@ def case_path(slug):
     return f'/work/{slug}/'
 
 
-def work_page(origin, path, title, description, body, *, module=None):
-    work_current = ' aria-current="page"' if path == '/work/' else ''
-    module_assets = (f'  <link rel="stylesheet" href="/assets/v5/{module}.css">\n'
-                     f'  <script src="/assets/v5/{module}.js" defer></script>\n') if module else ''
+def site_page(path, head, body, *, page_class, field=False, footer_note=''):
+    def nav_link(href, label, section=None):
+        current = ' aria-current="page"' if href == path else (
+            ' aria-current="location"' if section and path.startswith(section) else '')
+        return f'<a href="{href}"{current}>{label}</a>'
+
+    nav = '\n        '.join((nav_link('/#supermatics', 'Career'), nav_link('/work/', 'Work', '/work/'),
+                             nav_link('/research/', 'Research', '/research/'), nav_link('/#contact', 'Contact')))
+    work_css = '  <link rel="stylesheet" href="/assets/work.css">\n' if page_class == 'work-page' else ''
+    field_js = '  <script src="/assets/v8/field.js" defer></script>\n' if field else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0d0d">
-  {metadata(origin, path, title, description)}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230d0d0d'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='white'%3EDR%3C/text%3E%3C/svg%3E">
+  {head}
   <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/career.css">
-  <link rel="stylesheet" href="/assets/work.css">
-  <script src="/assets/career.js" defer></script>
-{module_assets}</head>
-<body class="career-page work-page" id="top">
+{work_css}  <link rel="stylesheet" href="/assets/v8/pages.css">
+{field_js}</head>
+<body class="editorial-page {page_class}" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <div id="reading-progress" aria-hidden="true"></div>
-  <div id="career-cursor" aria-hidden="true"></div>
-  <header class="site-head career-head">
-    <div class="work-wrap">
-      <a class="career-brand" href="/" aria-label="Davis Rens home"><span class="brand-mark" aria-hidden="true">DR</span> Davis Rens</a>
+  <header class="page-nav">
+    <div class="page-wrap">
+      <a class="page-brand" href="/">Davis Rens</a>
       <nav aria-label="Main">
-        <a href="/#experience">Career</a>
-        <a href="/work/"{work_current}>Work</a>
-        <a href="/research/">Research</a>
-        <a href="/#contact">Contact <span aria-hidden="true">↗</span></a>
+        {nav}
       </nav>
     </div>
   </header>
-  <main id="main" class="career-main work-shell work-wrap" tabindex="-1">
+  <main id="main" tabindex="-1">
 {body}
   </main>
-  <footer class="career-footer inverse"><div class="work-wrap eyebrow"><a href="/">Davis Rens</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  <footer class="page-footer">
+    <div class="page-wrap">
+      <div class="page-footer-links"><a href="/">Davis Rens</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+      {footer_note}
+    </div>
+  </footer>
 </body>
 </html>'''
 
 
-def _case_diagram(slug):
-    name, alt, caption = CASE_DIAGRAMS[slug]
-    planned = f'v4/{name}.svg'
-    if (ASSETS / planned).is_file():
-        return f'/assets/{planned}', alt, caption
-    alt, caption = CASE_FALLBACK_TEXT.get(slug, (alt, caption))
-    return f'/assets/v3/work-{slug}.svg', alt, caption
+def work_page(origin, path, title, description, body, *, field=False):
+    return site_page(path, metadata(origin, path, title, description), body, page_class='work-page', field=field)
 
 
-def _work_card(number, case):
+def page_hero(eyebrow, title, deck, metric, caption, *, formation=None, index=False):
+    field = (f'<div class="page-field" data-v8-field="{formation}" data-v8-alpha=".28" aria-hidden="true"></div>'
+             if formation else '')
+    return f'''    <header class="page-hero{' page-hero-index' if index else ''}">
+      {field}
+      <div class="page-wrap page-hero-inner">
+        <p class="page-kicker">{eyebrow}</p>
+        <h1>{escape(title)}</h1>
+        <div class="page-hero-bottom">
+          <p class="page-deck">{escape(deck)}</p>
+          <p class="page-stat"><strong>{escape(metric)}</strong><span>{escape(caption)}</span></p>
+        </div>
+      </div>
+    </header>'''
+
+
+def _work_row(number, case):
     slug, field, title, _, facts = case
-    art, _, _ = _case_diagram(slug)
     dates = dict(facts)['Dates']
     years = ' to '.join(dict.fromkeys(part.rsplit(' ', 1)[-1] for part in dates.split(' to ')))
-    loading = 'eager' if number <= 3 else 'lazy'
-    return f'''        <a class="work-card" href="{case_path(slug)}" data-reveal>
-          <span class="work-card-thumb"><img src="{art}" alt="" width="320" height="200" loading="{loading}" decoding="async"></span>
-          <div class="work-card-meta"><span class="work-card-tag eyebrow">{escape(field)}</span><span class="work-year">{years}</span></div>
-          <h2 class="work-card-title">{escape(title)} <span class="work-card-arrow" aria-hidden="true">↗</span></h2>
-          <p class="work-card-summary">{escape(CASE_OUTCOMES[slug])}</p>
-        </a>'''
+    return f'''      <li><a class="index-row work-row" href="{case_path(slug)}">
+        <span class="row-number" aria-hidden="true">{number:02d}</span>
+        <div class="row-copy">
+          <p class="row-meta">{escape(field)} <span> / </span> {escape(years)}</p>
+          <h2>{escape(title)}</h2>
+          <p class="row-summary">{escape(CASE_OUTCOMES[slug])}</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">↗</span>
+      </a></li>'''
 
 
 def work_index(origin):
-    cards = '\n'.join(_work_card(number, case) for number, case in enumerate(CASES, 1))
-    body = f'''    <header class="work-header">
-      <p class="eyebrow">Portfolio / {len(CASES):02d} case studies</p>
-      <h1>Selected work.</h1>
-      <p class="work-deck">What I built, how I checked it, and what changed.</p>
-    </header>
-    <div class="work-grid">
-{cards}
-    </div>
-    <nav class="case-pager" aria-label="More work">
-      <a class="case-pager-link" href="/research/"><span>Research archive <span aria-hidden="true">↗</span></span></a>
-      <a class="case-pager-link" href="/#contact"><span>Get in touch <span aria-hidden="true">↗</span></span></a>
-    </nav>'''
+    rows = '\n'.join(_work_row(number, case) for number, case in enumerate(CASES, 1))
+    hero = page_hero('Portfolio / Index', 'Selected work.',
+                     'What I built, how I checked it, and what changed.', f'{len(CASES):02d}', 'Case studies', index=True)
+    body = f'''{hero}
+    <div class="page-wrap work-content">
+      <ol class="index-list" aria-label="Case studies">
+{rows}
+      </ol>
+      <nav class="case-pager" aria-label="More work">
+        <a class="case-pager-link" href="/research/"><span>Research archive <span aria-hidden="true">↗</span></span></a>
+        <a class="case-pager-link" href="/#contact"><span>Get in touch <span aria-hidden="true">↗</span></span></a>
+      </nav>
+    </div>'''
     return work_page(origin, '/work/', WORK_TITLE, WORK_DESCRIPTION, body)
 
 
 def case_page(origin, number, case, sections):
     slug, field, title, deck, facts = case
-    cells = []
-    for label, value in facts:
-        if label == 'Stack':
-            chips = ''.join(f'<li>{escape(item.strip())}</li>' for item in value.split(','))
-            cells.append(f'        <div><dt>{escape(label)}</dt><dd><ul class="case-chips">{chips}</ul></dd></div>')
-        else:
-            cells.append(f'        <div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>')
-    facts_html = '\n'.join(cells)
-    module = CASE_MODULES.get(slug)
-    case_hero = ''
-    if not module:
-        art, alt, caption = _case_diagram(slug)
-        case_hero = f'''
-        <figure class="case-hero">
-          <div class="case-hero-frame">
-            <img src="{art}" alt="{escape(alt)}" width="320" height="200" decoding="async">
-          </div>
-          <figcaption>{escape(caption)}</figcaption>
-        </figure>'''
+    facts_html = '\n'.join(f'          <div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
+                          for label, value in facts)
+    formation, metric, caption = CASE_HEROES[slug]
+    hero = page_hero(f'<a href="/work/">Selected work</a> / {number:02d} / {escape(field)}',
+                     title, deck, metric, caption, formation=formation)
     evidence = '\n'.join(
         f'        <li><a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a></li>'
         for label, href in CASE_LINKS[slug])
@@ -241,29 +213,27 @@ def case_page(origin, number, case, sections):
         if 0 <= index < len(CASES):
             destination = CASES[index]
             pagers.append(f'<a class="case-pager-link" rel="{rel}" href="{case_path(destination[0])}">'
-                          f'<span class="eyebrow">{label}</span>'
+                          f'<span class="page-kicker">{label}</span>'
                           f'<span>{escape(destination[2])} <span aria-hidden="true">{arrow}</span></span></a>')
     if number == len(CASES):
         pagers.append('<a class="case-pager-link" href="/work/"><span>All case studies <span aria-hidden="true">↗</span></span></a>')
     pager_html = '\n      '.join(pagers)
     body = f'''    <article class="case-article">
-      <div class="case-intro">
-        <header class="work-header">
-          <p class="eyebrow"><a href="/work/">All work</a> / {number:02d} / {escape(field)}</p>
-          <h1>{escape(title)}</h1>
-          <p class="work-deck">{escape(deck)}</p>
-        </header>{case_hero}
-      </div>
-      <dl class="case-facts">
+{hero}
+      <div class="page-wrap work-content">
+        <dl class="case-facts">
 {facts_html}
-      </dl>
+        </dl>
 {sections.strip()}
-      <ul class="case-evidence" aria-label="Evidence and related work">
+        <aside class="case-evidence" aria-label="Evidence and related work">
+          <p class="page-kicker" aria-hidden="true">Further reading</p>
+          <ul>
 {evidence}
-      </ul>
-    </article>
-    <nav class="case-pager" aria-label="Case studies">
-      {pager_html}
-    </nav>
-    <div class="case-contact"><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>'''
-    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body, module=module)
+          </ul>
+        </aside>
+        <nav class="case-pager" aria-label="Case studies">
+          {pager_html}
+        </nav>
+      </div>
+    </article>'''
+    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body, field=True)

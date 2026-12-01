@@ -1,7 +1,6 @@
 """Small, deterministic SVG renderers. Replay values are exact labels, not samples of a fitted curve."""
 from fractions import Fraction
 from html import escape
-from textwrap import wrap
 
 
 def svg(body, alt, height, width=720):
@@ -12,20 +11,6 @@ def svg(body, alt, height, width=720):
 def label(value, x, y, size=20, weight=500, anchor='start'):
     return (f'<text x="{x}" y="{y}" fill="#19483d" font-family="system-ui,sans-serif" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{escape(value)}</text>')
-
-
-def diagram(nodes):
-    assert len(nodes) == 3
-    boxes = []
-    for i, value in enumerate(nodes):
-        x = 22 + 236*i
-        boxes.append(f'<rect x="{x}" y="37" width="204" height="152" rx="16" fill="{("#f8faf2", "#e6efe3", "#dcebe0")[i]}" stroke="#a9c4b6"/>')
-        lines = wrap(value, width=17, break_long_words=False)
-        for j, line in enumerate(lines):
-            boxes.append(label(line, x + 102, 120 + (j - (len(lines)-1)/2)*24, 20, 650, 'middle'))
-        if i < 2:
-            boxes.append(f'<path d="M{x+210} 113h20m-6-6 6 6-6 6" stroke="#4d846f" stroke-width="2.5" fill="none"/>')
-    return svg(''.join(boxes), ' → '.join(nodes), 226)
 
 
 def replay_values(data, selections):
